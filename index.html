@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Common Study Room — CA & CMA Inter Tracker</title>
+  <title>Common Study Room — CA / CMA / ACCA Tracker</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Font Awesome Icons -->
@@ -14,27 +14,297 @@
   <style>
     body {
       font-family: 'Inter', sans-serif;
-      background-color: #f8fafc;
-      color: #0f172a;
+      background-color: #f5efe6;
+      color: #2c241b;
     }
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: #f1f5f9;
+      background: #efe7db;
     }
     ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
+      background: #d6c8b6;
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
+      background: #bfa98f;
     }
     .tab-active {
       background-color: #4f46e5;
       color: #ffffff;
       box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+
+    /* Warm Beige Light Mode Overrides */
+    html:not(.dark) body {
+      background-color: #f5efe6 !important;
+      color: #2c241b !important;
+    }
+    html:not(.dark) header,
+    html:not(.dark) nav,
+    html:not(.dark) section.bg-white,
+    html:not(.dark) div.bg-white,
+    html:not(.dark) .bg-white\/95 {
+      background-color: #fbf7f0 !important;
+      border-color: #e4d8c7 !important;
+    }
+    html:not(.dark) .bg-slate-50,
+    html:not(.dark) .bg-slate-50\/70,
+    html:not(.dark) .bg-slate-50\/60,
+    html:not(.dark) .bg-slate-50\/50 {
+      background-color: #f2eadf !important;
+      border-color: #e0d3c1 !important;
+    }
+    html:not(.dark) .bg-slate-100 {
+      background-color: #eae0d2 !important;
+      border-color: #d9cab5 !important;
+    }
+    html:not(.dark) .bg-slate-200 {
+      background-color: #dfd2c0 !important;
+    }
+    html:not(.dark) .border-slate-200,
+    html:not(.dark) .border-slate-100,
+    html:not(.dark) .border-slate-300 {
+      border-color: #e0d3c1 !important;
+    }
+    html:not(.dark) input,
+    html:not(.dark) select,
+    html:not(.dark) textarea {
+      background-color: #fffdf9 !important;
+      border-color: #d8c9b4 !important;
+      color: #2c241b !important;
+    }
+    html:not(.dark) section.from-sky-100 {
+      background: linear-gradient(to right, #efe4d3, #f7efe2, #ede1cf) !important;
+      border-color: #dccbb3 !important;
+    }
+    html:not(.dark) section.from-sky-100 .bg-white\/75,
+    html:not(.dark) section.from-sky-100 .bg-sky-50\/90 {
+      background-color: rgba(251, 247, 240, 0.9) !important;
+      border-color: #dccbb3 !important;
+    }
+
+    /* Dark Mode Overrides — Final High-Contrast Edition */
+    html.dark body {
+      background-color: #0b1120 !important;
+      color: #e2e8f0 !important;
+    }
+
+    /* Core surfaces & cards */
+    html.dark header,
+    html.dark nav,
+    html.dark section.bg-white,
+    html.dark div.bg-white,
+    html.dark .bg-white\/95 {
+      background-color: #111827 !important;
+      border-color: #1f2937 !important;
+      color: #e2e8f0 !important;
+    }
+    html.dark .bg-slate-50,
+    html.dark .bg-slate-50\/70,
+    html.dark .bg-slate-50\/60,
+    html.dark .bg-slate-50\/50 {
+      background-color: #0f172a !important;
+      border-color: #1e293b !important;
+      color: #e2e8f0 !important;
+    }
+    html.dark .bg-slate-100 {
+      background-color: #1e293b !important;
+      color: #f1f5f9 !important;
+    }
+    html.dark .bg-slate-200 {
+      background-color: #334155 !important;
+      color: #f1f5f9 !important;
+    }
+
+    /* Reset Timer & light buttons */
+    html.dark button.bg-slate-200,
+    html.dark button.bg-slate-100,
+    html.dark button.bg-white {
+      background-color: #1e293b !important;
+      color: #f8fafc !important;
+      border-color: #334155 !important;
+    }
+    html.dark button.bg-slate-200:hover,
+    html.dark button.bg-slate-100:hover,
+    html.dark button.bg-white:hover {
+      background-color: #334155 !important;
+    }
+
+    /* Text contrast */
+    html.dark .text-slate-900,
+    html.dark .text-slate-800 {
+      color: #f8fafc !important;
+    }
+    html.dark .text-slate-700,
+    html.dark .text-slate-600 {
+      color: #cbd5e1 !important;
+    }
+    html.dark .text-slate-500,
+    html.dark .text-slate-400 {
+      color: #94a3b8 !important;
+    }
+
+    /* Borders */
+    html.dark .border-slate-200,
+    html.dark .border-slate-100,
+    html.dark .border-slate-300,
+    html.dark .border-white\/20 {
+      border-color: #1f2937 !important;
+    }
+
+    /* Form controls */
+    html.dark input,
+    html.dark select,
+    html.dark textarea {
+      background-color: #0f172a !important;
+      border-color: #334155 !important;
+      color: #f8fafc !important;
+    }
+    html.dark input::placeholder,
+    html.dark textarea::placeholder {
+      color: #64748b !important;
+    }
+
+    /* Sky-blue Hero Banner in Dark Mode */
+    html.dark section.from-sky-100 {
+      background: linear-gradient(to right, #0f172a, #172554, #1e1b4b) !important;
+      border-color: #1e3a8a !important;
+      color: #f8fafc !important;
+    }
+    html.dark section.from-sky-100 .bg-white\/75,
+    html.dark section.from-sky-100 .bg-sky-50\/90 {
+      background-color: rgba(15, 23, 42, 0.9) !important;
+      border-color: #1e3a8a !important;
+    }
+    html.dark section.from-sky-100 .text-sky-800,
+    html.dark section.from-sky-100 .text-sky-700,
+    html.dark section.from-sky-100 .text-sky-600 {
+      color: #7dd3fc !important;
+    }
+    html.dark section.from-sky-100 .bg-sky-200\/60 {
+      background-color: rgba(14, 165, 233, 0.2) !important;
+      border-color: rgba(56, 189, 248, 0.4) !important;
+      color: #7dd3fc !important;
+    }
+    html.dark section.from-sky-100 .bg-emerald-100 {
+      background-color: rgba(16, 185, 129, 0.2) !important;
+      border-color: rgba(52, 211, 153, 0.35) !important;
+      color: #6ee7b7 !important;
+    }
+    html.dark section.from-sky-100 .bg-amber-100 {
+      background-color: rgba(245, 158, 11, 0.2) !important;
+      border-color: rgba(251, 191, 36, 0.35) !important;
+      color: #fcd34d !important;
+    }
+    html.dark section.from-sky-100 .bg-white\/90 {
+      background-color: #1e293b !important;
+      border-color: #334155 !important;
+    }
+
+    /* Active Study Room Desk Card & Indigo Tint Surfaces */
+    html.dark .bg-indigo-50,
+    html.dark .bg-indigo-50\/70,
+    html.dark .bg-indigo-50\/60,
+    html.dark .bg-indigo-50\/50 {
+      background-color: rgba(79, 70, 229, 0.2) !important;
+      border-color: #6366f1 !important;
+      color: #f8fafc !important;
+    }
+    html.dark .text-indigo-700,
+    html.dark .text-indigo-800,
+    html.dark .text-indigo-600 {
+      color: #a5b4fc !important;
+    }
+    html.dark .bg-indigo-100 {
+      background-color: rgba(79, 70, 229, 0.28) !important;
+      color: #c7d2fe !important;
+    }
+
+    /* Tinted soft badge backgrounds */
+    html.dark .bg-emerald-50,
+    html.dark .bg-emerald-50\/60,
+    html.dark .bg-emerald-50\/50,
+    html.dark .bg-emerald-50\/30 {
+      background-color: rgba(16, 185, 129, 0.16) !important;
+      border-color: rgba(16, 185, 129, 0.35) !important;
+    }
+    html.dark .bg-emerald-100 {
+      background-color: rgba(16, 185, 129, 0.22) !important;
+      color: #6ee7b7 !important;
+    }
+    html.dark .text-emerald-700,
+    html.dark .text-emerald-800,
+    html.dark .text-emerald-600 {
+      color: #6ee7b7 !important;
+    }
+
+    html.dark .bg-sky-50,
+    html.dark .bg-sky-100 {
+      background-color: rgba(14, 165, 233, 0.2) !important;
+      color: #7dd3fc !important;
+    }
+    html.dark .text-sky-700,
+    html.dark .text-sky-800 {
+      color: #7dd3fc !important;
+    }
+
+    html.dark .bg-amber-50,
+    html.dark .bg-amber-100 {
+      background-color: rgba(245, 158, 11, 0.2) !important;
+      color: #fcd34d !important;
+    }
+    html.dark .text-amber-800,
+    html.dark .text-amber-600 {
+      color: #fcd34d !important;
+    }
+
+    html.dark .bg-rose-50,
+    html.dark .bg-rose-100 {
+      background-color: rgba(244, 63, 94, 0.2) !important;
+      color: #fda4af !important;
+    }
+    html.dark .text-rose-700,
+    html.dark .text-rose-600 {
+      color: #fda4af !important;
+    }
+
+    html.dark .bg-purple-50,
+    html.dark .bg-purple-100 {
+      background-color: rgba(168, 85, 247, 0.22) !important;
+      color: #d8b4fe !important;
+    }
+    html.dark .text-purple-700,
+    html.dark .text-purple-600 {
+      color: #d8b4fe !important;
+    }
+
+    /* Progress bar tracks in dark mode */
+    html.dark .h-1\.5.bg-slate-200,
+    html.dark .h-2.bg-slate-200 {
+      background-color: #1e293b !important;
+    }
+
+    /* Login card in dark mode */
+    html.dark #loginScreen .bg-white\/95 {
+      background-color: #111827 !important;
+      border-color: #334155 !important;
+    }
+
+    /* Fix tab button hover in Dark Mode */
+    html.dark .tab-btn:not(.tab-active):hover,
+    html.dark .hover\:bg-slate-100:hover {
+      background-color: #1e293b !important;
+      color: #f8fafc !important;
+    }
+
+    html.dark ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    html.dark ::-webkit-scrollbar-thumb {
+      background: #334155;
     }
   </style>
 </head>
@@ -43,75 +313,72 @@
   <!-- Toast Notification Stack -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- Login Screen Overlay (Shown when HTML file opens) -->
+  <!-- Login Screen Overlay (Compact Dropdown Version) -->
   <div id="loginScreen" class="fixed inset-0 z-50 bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 flex items-center justify-center p-4 overflow-y-auto">
-    <div class="w-full max-w-2xl bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border border-white/20 p-6 sm:p-8 space-y-6">
-      <div class="text-center space-y-2">
-        <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-2xl shadow-lg">
+    <div class="w-full max-w-sm bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-white/20 p-5 sm:p-6 space-y-4">
+      <div class="text-center space-y-1.5">
+        <div class="w-11 h-11 mx-auto rounded-xl bg-indigo-600 text-white flex items-center justify-center text-lg shadow-md">
           <i class="fa-solid fa-people-roof"></i>
         </div>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Common Study Room</h2>
-        <p class="text-xs sm:text-sm text-slate-500 font-medium">Select your seat (User 1 – User 4) and enter your room PIN to sign in.</p>
+        <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">Common Study Room</h2>
+        <p class="text-xs text-slate-500 font-medium">Select your seat and enter your PIN to sign in.</p>
       </div>
 
-      <!-- 4-User Seat Selector Grid -->
-      <div id="loginUserGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
-
-      <!-- PIN Login Form -->
-      <form id="loginForm" class="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200 space-y-3">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-bold uppercase text-slate-500">Selected Seat</span>
-          <span id="loginSelectedUserLabel" class="px-2.5 py-0.5 rounded-lg bg-indigo-100 text-indigo-700 text-xs font-extrabold">User 1</span>
+      <form id="loginForm" class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-3">
+        <div>
+          <label for="loginUserSelect" class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Select Seat / User</label>
+          <select id="loginUserSelect" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"></select>
         </div>
         <div>
-          <label for="loginPinInput" class="block text-xs font-bold text-slate-600 uppercase mb-1">Room Password / PIN</label>
-          <div class="flex items-center gap-2">
-            <input type="password" id="loginPinInput" inputmode="numeric" maxlength="12" placeholder="Enter room password..." class="flex-1 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold tracking-widest text-slate-900 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20" />
-            <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm flex items-center gap-2 transition whitespace-nowrap">
-              <i class="fa-solid fa-right-to-bracket"></i> Enter Room
-            </button>
-          </div>
+          <label for="loginPinInput" class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Room Password / PIN</label>
+          <input type="password" id="loginPinInput" inputmode="numeric" maxlength="12" placeholder="Enter PIN..." class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-bold tracking-widest text-slate-900 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20" />
           <p id="loginErrorText" class="hidden text-xs font-bold text-rose-600 mt-1.5"></p>
         </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm flex items-center justify-center gap-2 transition">
+          <i class="fa-solid fa-right-to-bracket"></i> Enter Room
+        </button>
       </form>
-      <p class="text-center text-[11px] text-slate-400 font-medium">You can change your name, stream, and password anytime inside <strong>Edit Profile</strong>.</p>
+      <div class="flex items-center justify-center gap-3 text-[10px] text-slate-400 font-medium">
+        <button type="button" data-action="open-setup-guide" class="text-indigo-600 hover:underline font-bold flex items-center gap-1">
+          <i class="fa-regular fa-circle-question"></i> First-Time Setup Guide
+        </button>
+        <span>•</span>
+        <span>Manage inside <strong>Settings → Edit Profile</strong></span>
+      </div>
     </div>
   </div>
 
   <!-- Top Navigation & 4-User Profile Switcher -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-3 gap-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-2 gap-2">
         
         <!-- Brand Header -->
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-bold text-lg shadow-sm">
+        <div class="flex items-center justify-between shrink-0">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold text-sm shadow-sm">
               <i class="fa-solid fa-people-roof"></i>
             </div>
             <div>
-              <h1 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight flex items-center gap-2">
+              <h1 class="text-sm sm:text-base font-extrabold text-slate-900 leading-none flex items-center gap-1.5 whitespace-nowrap">
                 Common Study Room
-                <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold border border-emerald-200">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> 4 Seats
+                <span class="hidden sm:inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[9px] font-bold border border-emerald-200">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> <span id="headerSeatsCount">4 Seats</span>
                 </span>
               </h1>
-              <p class="text-xs text-slate-500 font-medium">CA / CMA Inter Shared Accountability & Syllabus Hub</p>
+              <p class="text-[11px] text-slate-500 font-medium leading-tight whitespace-nowrap mt-0.5">CA / CMA / ACCA Shared Accountability & Syllabus Hub</p>
             </div>
           </div>
 
           <!-- Compact Action Buttons on Mobile -->
           <div class="flex lg:hidden items-center gap-1.5">
-            <button type="button" data-action="export-csv" class="p-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold transition" title="Export CSV">
-              <i class="fa-solid fa-file-csv"></i>
+            <button type="button" data-action="toggle-theme" class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition" title="Toggle Light / Dark Mode">
+              <i class="fa-solid fa-moon theme-icon"></i>
             </button>
-            <button type="button" data-action="open-profile-modal" class="p-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition" title="Edit Profile">
-              <i class="fa-solid fa-user-pen"></i>
+            <button type="button" data-action="open-settings-modal" class="p-2 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition" title="Settings">
+              <i class="fa-solid fa-gear"></i>
             </button>
-            <button type="button" data-action="open-reset-modal" class="p-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold transition" title="Reset Data">
-              <i class="fa-solid fa-rotate-right"></i>
-            </button>
-            <button type="button" data-action="logout-room" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition" title="Switch / Lock Room">
+            <button type="button" data-action="logout-room" class="p-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition" title="Logout">
               <i class="fa-solid fa-right-from-bracket"></i>
             </button>
           </div>
@@ -120,18 +387,15 @@
         <!-- 4-User Switcher Buttons -->
         <div id="userSwitcherContainer" class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0"></div>
 
-        <!-- Desktop Data & Profile Controls -->
-        <div class="hidden lg:flex items-center gap-2">
-          <button type="button" data-action="export-csv" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold flex items-center gap-1.5 transition">
-            <i class="fa-solid fa-file-csv"></i> Export CSV
+        <!-- Desktop Controls: Theme, Settings, Logout -->
+        <div class="hidden lg:flex items-center gap-1.5 shrink-0">
+          <button type="button" data-action="toggle-theme" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold flex items-center gap-1 whitespace-nowrap transition" title="Toggle Light / Dark Mode">
+            <i class="fa-solid fa-moon theme-icon"></i> <span class="theme-label">Dark</span>
           </button>
-          <button type="button" data-action="open-profile-modal" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center gap-1.5 transition">
-            <i class="fa-solid fa-user-pen"></i> Edit Profile
+          <button type="button" data-action="open-settings-modal" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-bold flex items-center gap-1 whitespace-nowrap transition" title="Settings">
+            <i class="fa-solid fa-gear"></i> Settings
           </button>
-          <button type="button" data-action="open-reset-modal" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold flex items-center gap-1.5 transition">
-            <i class="fa-solid fa-rotate-right"></i> Reset Data
-          </button>
-          <button type="button" data-action="logout-room" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5 transition" title="Sign Out / Switch User">
+          <button type="button" data-action="logout-room" class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold flex items-center gap-1 whitespace-nowrap transition" title="Sign Out / Switch User">
             <i class="fa-solid fa-right-from-bracket"></i> Logout
           </button>
         </div>
@@ -141,75 +405,70 @@
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-4">
 
-    <!-- Hero Banner: Active Profile Summary + Daily Goal Bar + Live Exam Countdown -->
-    <section class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 rounded-2xl p-5 sm:p-6 text-white shadow-lg border border-indigo-900/60">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+    <!-- Hero Banner: Light Skyblue Profile + Daily Goal Bar + Live Exam Countdown -->
+    <section class="bg-gradient-to-r from-sky-100 via-sky-50 to-indigo-50 rounded-2xl px-5 py-3.5 text-slate-900 shadow-sm border border-sky-200/80">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         
         <!-- Student Info & Daily Goal Progress -->
-        <div class="space-y-3 flex-1 min-w-0">
+        <div class="flex-1 min-w-0 space-y-2">
           <div class="flex flex-wrap items-center gap-2">
-            <span id="heroStreamBadge" class="px-3 py-1 rounded-full text-xs font-bold tracking-wide uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">
+            <h2 id="heroUserName" class="text-xl font-extrabold tracking-tight leading-none text-slate-900 mr-1">User 1</h2>
+            <span id="heroStreamBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide uppercase bg-sky-200/60 text-sky-800 border border-sky-300/70">
               CA Intermediate
             </span>
-            <span id="heroPapersBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+            <span id="heroPapersBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
               Paper 01 – Paper 06
             </span>
-            <span id="heroStreakBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30 flex items-center gap-1">
+            <span id="heroStreakBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-200 flex items-center gap-1">
               <i class="fa-solid fa-fire"></i> 0 Day Streak
             </span>
           </div>
-          <h2 id="heroUserName" class="text-2xl sm:text-3xl font-extrabold tracking-tight">User 1</h2>
-          <p class="text-slate-300 text-xs sm:text-sm flex flex-wrap items-center gap-x-4 gap-y-1">
-            <span><i class="fa-regular fa-calendar-check text-indigo-400 mr-1.5"></i>Target Exam Date: <strong id="heroExamDateText" class="text-white">Not Set</strong></span>
-            <span><i class="fa-solid fa-bullseye text-emerald-400 mr-1.5"></i>Daily Target: <strong id="heroDailyGoalText" class="text-white">8.0 hrs</strong></span>
-          </p>
-
-          <!-- Daily Goal Progress Bar -->
-          <div class="max-w-md pt-1 space-y-1">
-            <div class="flex items-center justify-between text-[11px] font-bold">
-              <span class="text-indigo-200">Today's Goal Progress</span>
-              <span id="heroDailyProgressLabel" class="text-emerald-300 tabular-nums">0.0 / 8.0 hrs (0%)</span>
-            </div>
-            <div class="w-full h-2.5 bg-slate-800/90 rounded-full overflow-hidden border border-white/10">
-              <div id="heroDailyProgressBar" class="h-full bg-gradient-to-r from-indigo-400 via-emerald-400 to-teal-300 rounded-full transition-all duration-500" style="width: 0%;"></div>
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-slate-600">
+            <span><i class="fa-regular fa-calendar-check text-sky-600 mr-1"></i>Exam: <strong id="heroExamDateText" class="text-slate-900">Not Set</strong></span>
+            <span><i class="fa-solid fa-bullseye text-emerald-600 mr-1"></i>Goal: <strong id="heroDailyGoalText" class="text-slate-900">8.0 hrs</strong></span>
+            <div class="flex items-center gap-2.5 flex-1 min-w-[180px] max-w-[280px]">
+              <div class="flex-1 h-2 bg-white/90 rounded-full overflow-hidden border border-sky-200">
+                <div id="heroDailyProgressBar" class="h-full bg-gradient-to-r from-sky-500 via-indigo-500 to-emerald-500 rounded-full transition-all duration-500" style="width: 0%;"></div>
+              </div>
+              <span id="heroDailyProgressLabel" class="text-[11px] font-bold text-sky-800 tabular-nums whitespace-nowrap">0.0 / 8.0 hrs (0%)</span>
             </div>
           </div>
         </div>
 
-        <!-- Exam Countdown Timer Card -->
-        <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/15 flex flex-col sm:flex-row items-center gap-4 shrink-0">
-          <div class="text-center sm:text-left space-y-1.5">
-            <div class="text-xs uppercase tracking-wider text-indigo-300 font-bold">Exam Countdown</div>
-            <div class="flex items-center justify-center sm:justify-start gap-1.5">
-              <input type="date" id="heroExamDateInput" class="bg-slate-800/90 text-white text-xs rounded-lg px-2.5 py-1.5 border border-slate-600 focus:outline-none focus:border-indigo-400" />
-              <button type="button" data-action="save-hero-exam-date" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition">
+        <!-- Light Skyblue Exam Countdown Timer Card -->
+        <div class="bg-white/75 backdrop-blur-md rounded-xl px-3.5 py-2.5 border border-sky-200/80 shadow-sm flex flex-wrap sm:flex-nowrap items-center gap-3.5 shrink-0">
+          <div class="space-y-1">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px] uppercase tracking-wider text-sky-700 font-bold">Exam</span>
+              <input type="date" id="heroExamDateInput" class="bg-white text-slate-800 text-xs rounded-md px-2 py-1 border border-sky-200 focus:outline-none focus:border-sky-500" />
+              <button type="button" data-action="save-hero-exam-date" class="px-2.5 py-1 rounded-md bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition">
                 Set
               </button>
-              <button type="button" id="clearHeroDateBtn" data-action="clear-hero-exam-date" class="hidden px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs border border-slate-600 transition" title="Clear Date">
+              <button type="button" id="clearHeroDateBtn" data-action="clear-hero-exam-date" class="hidden px-2 py-1 rounded-md bg-sky-100 hover:bg-sky-200 text-sky-700 text-[11px] border border-sky-200 transition" title="Clear Date">
                 <i class="fa-solid fa-xmark"></i>
               </button>
             </div>
-            <p id="heroCountdownHint" class="text-[11px] text-slate-300">Pick a target date to start countdown</p>
+            <p id="heroCountdownHint" class="text-[10px] text-slate-500 leading-none">Pick a target date to start countdown</p>
           </div>
 
-          <div class="grid grid-cols-4 gap-2 sm:gap-2.5 text-center">
-            <div class="bg-slate-900/85 rounded-xl px-3 py-2 min-w-[60px] border border-white/10">
-              <div id="cdDays" class="text-xl sm:text-2xl font-extrabold text-white tabular-nums">--</div>
-              <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Days</div>
+          <div class="grid grid-cols-4 gap-2 text-center">
+            <div class="bg-sky-50/90 rounded-lg px-2.5 py-1.5 min-w-[48px] border border-sky-200/80">
+              <div id="cdDays" class="text-base font-extrabold text-slate-900 tabular-nums leading-tight">--</div>
+              <div class="text-[9px] uppercase tracking-wider text-slate-500 font-bold">Days</div>
             </div>
-            <div class="bg-slate-900/85 rounded-xl px-3 py-2 min-w-[60px] border border-white/10">
-              <div id="cdHours" class="text-xl sm:text-2xl font-extrabold text-indigo-400 tabular-nums">--</div>
-              <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Hours</div>
+            <div class="bg-sky-50/90 rounded-lg px-2.5 py-1.5 min-w-[48px] border border-sky-200/80">
+              <div id="cdHours" class="text-base font-extrabold text-sky-700 tabular-nums leading-tight">--</div>
+              <div class="text-[9px] uppercase tracking-wider text-slate-500 font-bold">Hrs</div>
             </div>
-            <div class="bg-slate-900/85 rounded-xl px-3 py-2 min-w-[60px] border border-white/10">
-              <div id="cdMinutes" class="text-xl sm:text-2xl font-extrabold text-emerald-400 tabular-nums">--</div>
-              <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Mins</div>
+            <div class="bg-sky-50/90 rounded-lg px-2.5 py-1.5 min-w-[48px] border border-sky-200/80">
+              <div id="cdMinutes" class="text-base font-extrabold text-emerald-700 tabular-nums leading-tight">--</div>
+              <div class="text-[9px] uppercase tracking-wider text-slate-500 font-bold">Min</div>
             </div>
-            <div class="bg-slate-900/85 rounded-xl px-3 py-2 min-w-[60px] border border-white/10">
-              <div id="cdSeconds" class="text-xl sm:text-2xl font-extrabold text-amber-400 tabular-nums">--</div>
-              <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Secs</div>
+            <div class="bg-sky-50/90 rounded-lg px-2.5 py-1.5 min-w-[48px] border border-sky-200/80">
+              <div id="cdSeconds" class="text-base font-extrabold text-amber-600 tabular-nums leading-tight">--</div>
+              <div class="text-[9px] uppercase tracking-wider text-slate-500 font-bold">Sec</div>
             </div>
           </div>
         </div>
@@ -217,56 +476,56 @@
       </div>
     </section>
 
-    <!-- KPI Summary Cards -->
-    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center gap-4">
-        <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl">
+    <!-- KPI Summary Cards (Slim) -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+      <div class="bg-white rounded-xl px-3 py-2 border border-slate-200 shadow-sm flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center text-sm shrink-0">
           <i class="fa-solid fa-book-open-reader"></i>
         </div>
-        <div>
-          <p class="text-xs font-bold text-slate-500 uppercase tracking-wide">Syllabus Progress</p>
-          <div class="flex items-baseline gap-2">
-            <h3 id="kpiSyllabusPct" class="text-2xl font-extrabold text-slate-900">0%</h3>
-            <span id="kpiChaptersCount" class="text-xs text-slate-500 font-medium">0/0 Chapters</span>
+        <div class="min-w-0">
+          <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wide truncate">Syllabus Progress</p>
+          <div class="flex items-baseline gap-1.5">
+            <h3 id="kpiSyllabusPct" class="text-base font-extrabold text-slate-900 leading-tight">0%</h3>
+            <span id="kpiChaptersCount" class="text-[10px] text-slate-500 font-medium truncate">0/0 Chapters</span>
           </div>
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center gap-4">
-        <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">
+      <div class="bg-white rounded-xl px-3 py-2 border border-slate-200 shadow-sm flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm shrink-0">
           <i class="fa-solid fa-clock"></i>
         </div>
-        <div>
-          <p class="text-xs font-bold text-slate-500 uppercase tracking-wide">Total Study Time</p>
-          <div class="flex items-baseline gap-2">
-            <h3 id="kpiTotalHours" class="text-2xl font-extrabold text-slate-900">0.0h</h3>
-            <span id="kpiTodayHours" class="text-xs text-emerald-600 font-bold">+0.0h today</span>
+        <div class="min-w-0">
+          <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wide truncate">Total Study Time</p>
+          <div class="flex items-baseline gap-1.5">
+            <h3 id="kpiTotalHours" class="text-base font-extrabold text-slate-900 leading-tight">0.0h</h3>
+            <span id="kpiTodayHours" class="text-[10px] text-emerald-600 font-bold truncate">+0.0h today</span>
           </div>
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center gap-4">
-        <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl">
+      <div class="bg-white rounded-xl px-3 py-2 border border-slate-200 shadow-sm flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center text-sm shrink-0">
           <i class="fa-solid fa-list-check"></i>
         </div>
-        <div>
-          <p class="text-xs font-bold text-slate-500 uppercase tracking-wide">Selected Day Tasks</p>
-          <div class="flex items-baseline gap-2">
-            <h3 id="kpiDayTasks" class="text-2xl font-extrabold text-slate-900">0/0</h3>
-            <span class="text-xs text-slate-500 font-medium">Done</span>
+        <div class="min-w-0">
+          <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wide truncate">Selected Day Tasks</p>
+          <div class="flex items-baseline gap-1.5">
+            <h3 id="kpiDayTasks" class="text-base font-extrabold text-slate-900 leading-tight">0/0</h3>
+            <span class="text-[10px] text-slate-500 font-medium">Done</span>
           </div>
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center gap-4">
-        <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl">
+      <div class="bg-white rounded-xl px-3 py-2 border border-slate-200 shadow-sm flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center text-sm shrink-0">
           <i class="fa-solid fa-trophy"></i>
         </div>
-        <div>
-          <p class="text-xs font-bold text-slate-500 uppercase tracking-wide">Room Rank (4 Users)</p>
-          <div class="flex items-baseline gap-2">
-            <h3 id="kpiGroupRank" class="text-2xl font-extrabold text-slate-900">#1</h3>
-            <span id="kpiRoomTodayTotal" class="text-xs text-purple-600 font-bold">Room: 0.0h today</span>
+        <div class="min-w-0">
+          <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wide truncate">Room Rank (<span id="kpiUsersCount">4</span> Users)</p>
+          <div class="flex items-baseline gap-1.5">
+            <h3 id="kpiGroupRank" class="text-base font-extrabold text-slate-900 leading-tight">#1</h3>
+            <span id="kpiRoomTodayTotal" class="text-[10px] text-purple-600 font-bold truncate">Room: 0.0h today</span>
           </div>
         </div>
       </div>
@@ -330,7 +589,7 @@
       <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
           <div>
-            <h3 class="text-lg font-extrabold text-slate-900">Study Room Desks (4 Seats)</h3>
+            <h3 class="text-lg font-extrabold text-slate-900">Study Room Desks (<span id="roomDesksSeatsCount">4</span> Seats)</h3>
             <p class="text-xs text-slate-500">See who is studying today, their daily goal progress, streak, and current syllabus coverage.</p>
           </div>
           <span class="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 text-xs font-bold">
@@ -518,17 +777,28 @@
             <p class="text-xs text-slate-500">Add your chapters under each paper, update completion status, or toggle Paper Exemption.</p>
           </div>
 
-          <!-- Stream Filter Pills -->
-          <div class="flex flex-wrap items-center gap-2">
-            <button type="button" data-action="set-syllabus-filter" data-filter="ALL" id="filterPill-ALL" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm transition">
-              All Papers
-            </button>
-            <button type="button" data-action="set-syllabus-filter" data-filter="CA_INTER" id="filterPill-CA_INTER" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-              CA Inter (P01–P06)
-            </button>
-            <button type="button" data-action="set-syllabus-filter" data-filter="CMA_INTER" id="filterPill-CMA_INTER" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-              CMA Inter (P05–P12)
-            </button>
+          <!-- Course Filter Dropdown -->
+          <div class="flex items-center gap-2">
+            <label for="syllabusCourseFilter" class="text-xs font-bold text-slate-500 uppercase whitespace-nowrap">Course:</label>
+            <select id="syllabusCourseFilter" class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:border-indigo-500">
+              <option value="ALL">All Papers (CA, CMA & ACCA)</option>
+              <optgroup label="CA">
+                <option value="CA_FND">CA Foundation (P01–P04)</option>
+                <option value="CA_INTER">CA Intermediate (P01–P06)</option>
+                <option value="CA_FINAL">CA Final (P01–P06)</option>
+              </optgroup>
+              <optgroup label="CMA">
+                <option value="CMA_FND">CMA Foundation (P01–P04)</option>
+                <option value="CMA_INTER">CMA Intermediate (P05–P12)</option>
+                <option value="CMA_FINAL">CMA Final (P13–P20)</option>
+              </optgroup>
+              <optgroup label="ACCA">
+                <option value="ACCA_FND">ACCA Foundations (F1–F3)</option>
+                <option value="ACCA_KNOW">ACCA Knowledge (K1–K3)</option>
+                <option value="ACCA_EXP">ACCA Expertise (E1–E5)</option>
+                <option value="ACCA_SP">ACCA Strategic Professional (S1–S2 & Option)</option>
+              </optgroup>
+            </select>
           </div>
         </div>
 
@@ -731,9 +1001,23 @@
         <div>
           <label for="editUserStream" class="block text-xs font-bold text-slate-600 uppercase mb-1">Exam Stream</label>
           <select id="editUserStream" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-indigo-500">
-            <option value="CA_INTER">CA Inter (Paper 01 – Paper 06)</option>
-            <option value="CMA_INTER">CMA Inter (Paper 05 – Paper 12)</option>
-            <option value="BOTH">Both (CA Inter P01–P06 & CMA Inter P05–P12)</option>
+            <optgroup label="Chartered Accountancy (CA)">
+              <option value="CA_FND">CA Foundation (P01 – P04)</option>
+              <option value="CA_INTER">CA Intermediate (P01 – P06)</option>
+              <option value="CA_FINAL">CA Final (P01 – P06)</option>
+            </optgroup>
+            <optgroup label="Cost & Management Accountancy (CMA)">
+              <option value="CMA_FND">CMA Foundation (P01 – P04)</option>
+              <option value="CMA_INTER">CMA Intermediate (P05 – P12)</option>
+              <option value="CMA_FINAL">CMA Final (P13 – P20)</option>
+            </optgroup>
+            <optgroup label="ACCA">
+              <option value="ACCA_FND">ACCA Foundations (F1 – F3)</option>
+              <option value="ACCA_KNOW">ACCA Knowledge (K1 – K3)</option>
+              <option value="ACCA_EXP">ACCA Expertise (E1 – E5)</option>
+              <option value="ACCA_SP">ACCA Strategic Professional (S1, S2 & Option)</option>
+            </optgroup>
+            <option value="BOTH">All Courses (CA, CMA & ACCA)</option>
           </select>
         </div>
         <div class="grid grid-cols-2 gap-3">
@@ -748,7 +1032,7 @@
         </div>
         <div>
           <label for="editUserPin" class="block text-xs font-bold text-slate-600 uppercase mb-1">Login PIN</label>
-          <input type="password" id="editUserPin" inputmode="numeric" maxlength="12" placeholder="Set your login PIN (e.g. 4444)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-semibold tracking-widest focus:outline-none focus:border-indigo-500" />
+          <input type="password" id="editUserPin" inputmode="numeric" maxlength="12" placeholder="Set your login PIN" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-semibold tracking-widest focus:outline-none focus:border-indigo-500" />
         </div>
         <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
           <button type="button" data-action="close-profile-modal" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Cancel</button>
@@ -770,12 +1054,180 @@
         <h3 class="text-lg font-extrabold text-slate-900">Reset Study Data?</h3>
       </div>
       <p class="text-sm text-slate-600 leading-relaxed">
-        Choose whether to reset <strong>only the active user</strong> back to 0 hours & empty chapters, or wipe <strong>all 4 seats & room posts</strong> to a fresh clean slate.
+        Choose whether to reset <strong>only the active user</strong> back to 0 hours & empty chapters, or wipe <strong>all users & room posts</strong> to a fresh clean slate.
       </p>
       <div class="flex flex-col sm:flex-row justify-end gap-2 pt-2">
         <button type="button" data-action="close-reset-modal" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Cancel</button>
         <button type="button" data-action="reset-active-user" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Reset Active User</button>
         <button type="button" data-action="reset-all-users" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Reset Entire Room</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =======================================================================
+       MODAL 3: SETTINGS MODAL (Export CSV, Edit Profile, Add User, Reset)
+  ======================================================================== -->
+  <div id="settingsModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-gear text-indigo-600"></i> Room Settings
+        </h3>
+        <button type="button" data-action="close-settings-modal" class="text-slate-400 hover:text-slate-700 p-1">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <div class="space-y-2.5">
+        <button type="button" data-action="settings-profile" class="w-full p-3.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-bold flex items-center justify-between transition">
+          <span class="flex items-center gap-2.5"><i class="fa-solid fa-user-pen text-sm"></i> Edit Profile (Name, Stream, Goal, PIN)</span>
+          <i class="fa-solid fa-lock text-[10px] opacity-70" title="PIN protected"></i>
+        </button>
+        <button type="button" data-action="settings-add-user" class="w-full p-3.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs font-bold flex items-center justify-between transition">
+          <span class="flex items-center gap-2.5"><i class="fa-solid fa-user-plus text-sm"></i> Add New User</span>
+          <i class="fa-solid fa-chevron-right text-[10px] opacity-70"></i>
+        </button>
+        <button type="button" data-action="settings-export-csv" class="w-full p-3.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold flex items-center justify-between transition">
+          <span class="flex items-center gap-2.5"><i class="fa-solid fa-file-csv text-sm"></i> Export Data to .CSV</span>
+          <i class="fa-solid fa-lock text-[10px] opacity-70" title="PIN protected"></i>
+        </button>
+        <button type="button" data-action="settings-reset" class="w-full p-3.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold flex items-center justify-between transition">
+          <span class="flex items-center gap-2.5"><i class="fa-solid fa-rotate-right text-sm"></i> Reset Study Data</span>
+          <i class="fa-solid fa-lock text-[10px] opacity-70" title="PIN protected"></i>
+        </button>
+        <button type="button" data-action="open-setup-guide" class="w-full p-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center justify-between transition">
+          <span class="flex items-center gap-2.5"><i class="fa-regular fa-circle-question text-sm"></i> First-Time User Setup Guide</span>
+          <i class="fa-solid fa-chevron-right text-[10px] opacity-70"></i>
+        </button>
+      </div>
+      <div class="pt-2 border-t border-slate-100 flex justify-end">
+        <button type="button" data-action="close-settings-modal" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 4: PIN PASSWORD VERIFICATION DIALOG
+  ======================================================================== -->
+  <div id="pinGateModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-[55] hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 id="pinGateTitle" class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-lock text-indigo-600"></i> Enter Password / PIN
+        </h3>
+        <button type="button" data-action="close-pin-gate" class="text-slate-400 hover:text-slate-700 p-1">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <form id="pinGateForm" class="space-y-3">
+        <p id="pinGateMessage" class="text-xs text-slate-600 leading-relaxed">Enter the active user's PIN to continue.</p>
+        <input type="password" id="pinGateInput" inputmode="numeric" maxlength="12" required placeholder="Enter PIN..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold tracking-widest focus:outline-none focus:border-indigo-500" />
+        <p id="pinGateError" class="hidden text-xs font-bold text-rose-600"></p>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-action="close-pin-gate" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm">Verify & Continue</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 5: ADD NEW USER MODAL
+  ======================================================================== -->
+  <div id="addUserModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-user-plus text-sky-600"></i> Add New User
+        </h3>
+        <button type="button" data-action="close-add-user-modal" class="text-slate-400 hover:text-slate-700 p-1">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <form id="addUserForm" class="space-y-3.5">
+        <div>
+          <label for="newUserName" class="block text-xs font-bold text-slate-600 uppercase mb-1">User Name</label>
+          <input type="text" id="newUserName" required placeholder="e.g., User 5" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-indigo-500" />
+        </div>
+        <div>
+          <label for="newUserStream" class="block text-xs font-bold text-slate-600 uppercase mb-1">Exam Stream</label>
+          <select id="newUserStream" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-indigo-500">
+            <optgroup label="Chartered Accountancy (CA)">
+              <option value="CA_FND">CA Foundation (P01 – P04)</option>
+              <option value="CA_INTER" selected>CA Intermediate (P01 – P06)</option>
+              <option value="CA_FINAL">CA Final (P01 – P06)</option>
+            </optgroup>
+            <optgroup label="Cost & Management Accountancy (CMA)">
+              <option value="CMA_FND">CMA Foundation (P01 – P04)</option>
+              <option value="CMA_INTER">CMA Intermediate (P05 – P12)</option>
+              <option value="CMA_FINAL">CMA Final (P13 – P20)</option>
+            </optgroup>
+            <optgroup label="ACCA">
+              <option value="ACCA_FND">ACCA Foundations (F1 – F3)</option>
+              <option value="ACCA_KNOW">ACCA Knowledge (K1 – K3)</option>
+              <option value="ACCA_EXP">ACCA Expertise (E1 – E5)</option>
+              <option value="ACCA_SP">ACCA Strategic Professional (S1, S2 & Option)</option>
+            </optgroup>
+            <option value="BOTH">All Courses (CA, CMA & ACCA)</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="newUserDailyGoal" class="block text-xs font-bold text-slate-600 uppercase mb-1">Daily Goal (Hrs)</label>
+            <input type="number" id="newUserDailyGoal" min="1" max="20" step="0.5" value="8" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold focus:outline-none focus:border-indigo-500" />
+          </div>
+          <div>
+            <label for="newUserPin" class="block text-xs font-bold text-slate-600 uppercase mb-1">Login PIN</label>
+            <input type="password" id="newUserPin" inputmode="numeric" maxlength="12" required placeholder="e.g., 5555" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold tracking-widest focus:outline-none focus:border-indigo-500" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+          <button type="button" data-action="close-add-user-modal" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm">Create User</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- =======================================================================
+       MODAL 6: FIRST-TIME USER INTRO & SETUP GUIDE
+  ======================================================================== -->
+  <div id="setupGuideModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-[60] hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+          <i class="fa-regular fa-circle-question text-indigo-600"></i> First-Time User Setup Guide
+        </h3>
+        <button type="button" data-action="close-setup-guide" class="text-slate-400 hover:text-slate-700 p-1">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <ol class="space-y-3 text-xs text-slate-700 leading-relaxed list-decimal list-inside">
+        <li class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <strong class="text-slate-900">Sign in to your seat:</strong> Pick your user from the <strong>Select Seat / User</strong> dropdown on the login screen and enter your PIN (default PINs are <code class="font-mono font-bold text-indigo-600">1111</code>, <code class="font-mono font-bold text-indigo-600">2222</code>, <code class="font-mono font-bold text-indigo-600">3333</code>, <code class="font-mono font-bold text-indigo-600">4444</code> for U1–U4).
+        </li>
+        <li class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <strong class="text-slate-900">Customize your profile:</strong> Open <strong>Settings → Edit Profile</strong> (enter your user PIN or the room Settings PIN) to set your <strong>Name</strong>, <strong>Exam Stream</strong> (CA, CMA, ACCA, or All), <strong>Target Exam Date</strong>, <strong>Daily Goal</strong>, and a new <strong>Login PIN</strong>.
+        </li>
+        <li class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <strong class="text-slate-900">Track your syllabus & timer:</strong> Open the <strong>Syllabus</strong> tab to update chapter statuses (every paper across CA, CMA & ACCA is pre-loaded). Use <strong>My Desk & Timer</strong> to log Pomodoro/Stopwatch sessions or manual minutes.
+        </li>
+        <li class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <strong class="text-slate-900">Add extra users:</strong> Open <strong>Settings → Add New User</strong> to add seats beyond the first 4 users—each gets their own stream, daily goal, and PIN.
+        </li>
+        <li class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <strong class="text-slate-900">Back up or switch theme:</strong> Use the <strong>Dark/Light</strong> button in the header anytime. Use <strong>Settings → Export Data to .CSV</strong> to save a backup of all logs, chapters, tasks, and reminders.
+        </li>
+      </ol>
+
+      <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-800">
+        <strong>Note:</strong> This standalone HTML stores data in your browser's <code class="font-mono">localStorage</code>. For real-time cross-device sync on GitHub Pages, use a Firebase-connected build.
+      </div>
+
+      <div class="pt-2 border-t border-slate-100 flex justify-end">
+        <button type="button" data-action="close-setup-guide" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm">Got it</button>
       </div>
     </div>
   </div>
@@ -808,30 +1260,107 @@
         }
       }
 
-      const STORAGE_KEY = "ca_cma_common_study_room_v7";
+      const STORAGE_KEY = "ca_cma_common_study_room_v10";
+      const SETTINGS_PIN = "5930";
       const STATUS_OPTIONS = ["Not Started", "In Progress", "Revision 1", "Completed"];
       const MONTH_NAMES = [
         "January", "February", "March", "April", "May", "June",
         "July", "August", "September", "October", "November", "December"
       ];
 
+      const STREAM_META = {
+        CA_FND:    { label: "CA Foundation",              short: "CA Fnd",   range: "Paper 01 – Paper 04", badge: "bg-sky-100 text-sky-700" },
+        CA_INTER:  { label: "CA Intermediate",            short: "CA Int",   range: "Paper 01 – Paper 06", badge: "bg-indigo-100 text-indigo-700" },
+        CA_FINAL:  { label: "CA Final",                   short: "CA Final", range: "Paper 01 – Paper 06", badge: "bg-purple-100 text-purple-700" },
+        CMA_FND:   { label: "CMA Foundation",             short: "CMA Fnd",  range: "Paper 01 – Paper 04", badge: "bg-teal-100 text-teal-700" },
+        CMA_INTER: { label: "CMA Intermediate",           short: "CMA Int",  range: "Paper 05 – Paper 12", badge: "bg-emerald-100 text-emerald-700" },
+        CMA_FINAL: { label: "CMA Final",                  short: "CMA Fin",  range: "Paper 13 – Paper 20", badge: "bg-lime-100 text-lime-800" },
+        ACCA_FND:  { label: "ACCA Foundations",           short: "ACCA Fnd", range: "F1 – F3",             badge: "bg-rose-100 text-rose-700" },
+        ACCA_KNOW: { label: "ACCA Knowledge",             short: "ACCA K",   range: "K1 – K3",             badge: "bg-amber-100 text-amber-800" },
+        ACCA_EXP:  { label: "ACCA Expertise",             short: "ACCA E",   range: "E1 – E5",             badge: "bg-orange-100 text-orange-800" },
+        ACCA_SP:   { label: "ACCA Strategic Professional",short: "ACCA SP",  range: "S1, S2 & Option",     badge: "bg-red-100 text-red-700" },
+        BOTH:      { label: "All CA, CMA & ACCA",         short: "All",      range: "CA • CMA • ACCA",     badge: "bg-slate-200 text-slate-700" }
+      };
+
+      const BUILTIN_CHAPTERS = {"CAF_P01": {"Theoretical & Accounting Process": ["Theoretical Framework", "Accounting Process & Trial Balance", "Bank Reconciliation Statement", "Inventories", "Depreciation & Amortisation"], "Special Transactions & Entities": ["Bills of Exchange & Promissory Notes", "Preparation of Final Accounts of Sole Proprietors", "Financial Statements of Not-for-Profit Organizations", "Incomplete Records", "Partnership and LLP Accounts"], "Company Accounts": ["Introduction to Company Accounts", "Issue, Forfeiture & Re-issue of Shares", "Issue of Debentures", "Redemption of Preference Shares & Debentures"]}, "CAF_P02": {"Regulatory Framework & Contracts": ["Indian Regulatory Framework", "The Indian Contract Act, 1872"], "Special Contracts & Sales": ["The Sale of Goods Act, 1930", "The Indian Partnership Act, 1932"], "Business Entities & Negotiable Instruments": ["The Limited Liability Partnership Act, 2008", "The Companies Act, 2013", "The Negotiable Instruments Act, 1881"]}, "CAF_P03": {"Business Mathematics": ["Ratio, Proportion, Indices & Logarithms", "Equations & Linear Inequalities", "Mathematics of Finance", "Permutations & Combinations", "Sequence & Series", "Sets, Relations & Functions", "Basic Applications of Differential & Integral Calculus"], "Logical Reasoning": ["Number Series, Coding-Decoding & Odd Man Out", "Direction Tests", "Seating Arrangements", "Blood Relations"], "Statistics": ["Statistical Description of Data", "Measures of Central Tendency & Dispersion", "Probability & Theoretical Distributions", "Correlation & Regression", "Index Numbers"]}, "CAF_P04": {"Microeconomics": ["Nature & Scope of Business Economics", "Theory of Demand & Supply", "Theory of Production & Cost", "Price Determination in Different Markets", "Business Cycles"], "Macroeconomics & Indian Economy": ["Determination of National Income", "Public Finance", "Money Market", "International Trade", "Indian Economy"]}, "CA_P01": {"Financial Statements": ["Framework for Preparation and Presentation", "Accounting Standards (AS)", "Financial Statements of Companies", "Financial Statement Analysis"], "Corporate Transactions": ["Buy-back of Securities", "Amalgamation of Companies", "Internal Reconstruction"], "Specialized Accounting": ["Branch Accounts", "Foreign Branch Accounts"]}, "CA_P02": {"Company Law": ["Preliminary", "Incorporation of Company", "Share Capital and Debentures"], "Company Administration": ["Management & Administration", "Meetings", "Dividends", "Accounts & Audit"], "Other Laws": ["Indian Contract Act, 1872", "Negotiable Instruments Act, 1881", "LLP Act, 2008", "Interpretation of Statutes"]}, "CA_P03": {"Income Tax": ["Basic Concepts", "Residential Status", "Heads of Income", "Clubbing of Income", "Set-off & Carry Forward", "Deductions (Chapter VI-A)", "Return Filing"], "GST": ["Framework & Structure", "Supply under GST", "Levy and Collection", "Input Tax Credit (ITC)", "Registration & Returns"]}, "CA_P04": {"Cost Fundamentals": ["Cost Concepts", "Material Costing", "Labour Costing", "Overheads"], "Costing Systems": ["Cost Accounting Systems", "Job & Batch Costing", "Process Costing", "Joint & By-Products"], "Techniques & Control": ["Marginal Costing", "Budgetary Control", "Standard Costing"]}, "CA_P05": {"Audit Process": ["Nature & Objectives", "Audit Planning", "Internal Control", "Audit Evidence"], "Execution & Reporting": ["Vouching & Verification", "Company Audit", "Audit Report"], "Ethics Framework": ["Professional Ethics"]}, "CA_P06": {"Financial Management": ["Ratio Analysis", "Leverages", "Cost of Capital", "Capital Structure", "Capital Budgeting", "Working Capital"], "Strategic Management": ["Strategic Analysis", "Strategic Choice", "Strategy Implementation & Control"]}, "CAFIN_P01": {"Standards Foundation": ["Conceptual Framework", "Ind AS Overview", "Revenue Recognition", "Leases"], "Group & Corporate Actions": ["Business Combinations", "Consolidated Financial Statements", "Share Based Payments"], "Reporting Disclosures": ["Corporate Disclosures & Reporting"]}, "CAFIN_P02": {"Valuation & Policy": ["Financial Policy Decisions", "Corporate Valuation", "Restructuring"], "Investments & Portfolio": ["Advanced Capital Budgeting", "Portfolio Management", "Mutual Funds"], "Derivatives & Forex": ["Mergers & Acquisitions", "Derivatives & Risk Mgmt", "Forex Risk Management"]}, "CAFIN_P03": {"Audit Execution Strategy": ["Audit Strategy", "Risk Assessment", "Company & Group Audit"], "Specialized Audits": ["Internal Audit", "Special & Assurance Engagements"], "Quality & Ethics Control": ["Professional Ethics", "Quality Management"]}, "CAFIN_P04": {"Direct Taxation": ["Corporate Taxation", "Business Income", "Capital Gains", "Tax Planning", "Assessments & Appeals"], "International Taxation": ["Transfer Pricing", "DTAA & Non-Resident Taxation"]}, "CAFIN_P05": {"Advanced GST Practice": ["GST Framework", "Supply & ITC", "Assessment, Audit & Appeals"], "Customs & Trade": ["Customs Law", "Import/Export Procedures"]}, "CAFIN_P06": {"Core Integrations": ["Multidisciplinary Strategy, Tax & Finance"], "Analytics Cases": ["Case Analysis & Problem Solving"]}, "CMAF_P01": {"Business Laws": ["Introduction", "The Indian Contract Act, 1872", "The Sale of Goods Act, 1930", "The Negotiable Instruments Act, 1881"], "Business Communication": ["Introduction to Business Communication"]}, "CMAF_P02": {"Financial Accounting": ["Accounting Fundamentals", "Bills of Exchange, Consignment & Joint Venture", "Preparation of Final Accounts (Profit & Non-Profit)"], "Cost Accounting": ["Fundamentals of Cost Accounting"]}, "CMAF_P03": {"Business Mathematics": ["Arithmetic", "Algebra", "Calculus – Application in Business"], "Business Statistics": ["Statistical Representation of Data", "Measures of Central Tendency & Dispersion", "Correlation & Regression", "Probability", "Index Numbers & Time Series"]}, "CMAF_P04": {"Business Economics": ["Basic Concepts", "Forms of Market", "Money & Banking", "Economic & Business Environment"], "Business Management": ["Fundamentals of Management"]}, "CMA_P05": {"Commercial & Industrial": ["Contract Act, 1872", "Sale of Goods Act, 1930", "Negotiable Instruments Act, 1881", "Consumer Protection Act, 2019"], "Corporate Law & Ethics": ["Companies Act, 2013", "Ethics & Governance"]}, "CMA_P06": {"Accounting Core Foundations": ["Fundamentals", "Final Accounts"], "Special Accounts": ["Bills, Consignment & Joint Venture", "Partnership Accounts", "Branch & Dept Accounts", "Hire Purchase"], "Reporting": ["Lease Accounting", "Insurance Claims", "Accounting Standards"]}, "CMA_P07": {"Direct Taxes": ["Income Tax Basics", "Heads of Income", "Total Income", "Assessment Procedures"], "Indirect Taxes - GST": ["GST Concepts & Levy", "Input Tax Credit (ITC)", "Customs Law"]}, "CMA_P08": {"Cost Elements": ["Cost Concepts", "Material, Labour, Overheads", "Cost Sheet"], "Cost Mapping Ledger": ["Cost & Financial Reconciliation", "Integral Accounts"], "Costing Configurations": ["Job & Batch Costing", "Contract Costing", "Process Costing"]}, "CMA_P09": {"Operations Sector": ["Operations Strategy", "Production Planning", "Inventory & Supply Chain", "Quality Management"], "Strategic Framework": ["Strategic Analysis", "Strategic Choice & Implementation"]}, "CMA_P10": {"Corporate Accounting": ["Shares & Debentures", "Amalgamation & Reconstruction", "Consolidation", "Cash Flow"], "Auditing Evaluation": ["Audit Framework", "Internal Control", "Audit Reporting"]}, "CMA_P11": {"Financial Analysis": ["Decisions & Leverages", "Capital Budgeting", "Cost of Capital", "Working Capital"], "Data Science & Intelligence": ["Data Analytics & Visualization", "Business Intelligence"]}, "CMA_P12": {"Marginal Cost Methods": ["Marginal Costing", "ABC Analysis", "Decision Making"], "Planning & Budgets": ["Budgetary Control", "Standard Costing & Variance Analysis"], "Performance Allocations": ["Responsibility Accounting", "Performance Measurement"]}, "CMAFIN_P13": {"Corporate Regulations": ["Companies Act", "Corporate Governance", "SEBI Regulations"], "Economic Legislation": ["Competition Law", "FEMA", "Insolvency & Bankruptcy Code (IBC)"]}, "CMAFIN_P14": {"Investments & Valuation": ["Financial Strategy", "Investment Decisions", "Corporate Valuation", "M&A"], "Market Risk & Derivatives": ["Risk Management", "Derivatives", "International Finance"]}, "CMAFIN_P15": {"Domestic Tax Laws": ["Corporate Taxation", "Tax Planning", "Assessments"], "Global Cross-Border Taxes": ["International Taxation", "Transfer Pricing", "DTAA"]}, "CMAFIN_P16": {"Strategic Engineering Costs": ["Strategic Costing", "Activity Based Costing (ABC)", "Target & Life Cycle Costing", "Kaizen"], "Optimization Models": ["Transfer Pricing", "Lean Management"]}, "CMAFIN_P17": {"Audit Operations": ["Cost Audit Framework & Standards", "Management & Internal Audit"], "Planning & Executions": ["Audit Planning", "Reporting"]}, "CMAFIN_P18": {"Ind AS Standards": ["Ind AS Framework", "Revenue & Leases"], "Consolidation & Instruments": ["Group Consolidation", "Financial Instruments", "Disclosures & Sustainability"]}, "CMAFIN_P19": {"Advanced GST": ["GST Procedures", "GST Audit & Appeals"], "Customs & Foreign Trade": ["Customs Law", "Foreign Trade Policy"]}, "CMAFIN_P20": {"Specialized Electives": ["P20A: SPM & Business Valuation", "P20B: Risk Management in Banking & Insurance", "P20C: Entrepreneurship & Startup"]}, "ACCA_OPT": {"Options": ["SAA: Audit and Assurance Professional", "SCF: Corporate Finance Professional", "SDS: Data Science Professional", "SPI: Performance and Insights Professional", "STA: Taxation Advisory Professional"]}};
+
       function buildInitialPapers() {
         return [
-          { id: "CA_P01", stream: "CA_INTER", code: "Paper 01", name: "Advanced Accounting", color: "#4f46e5", minutes: 0, exempted: false, chapters: [] },
-          { id: "CA_P02", stream: "CA_INTER", code: "Paper 02", name: "Corporate and Other Laws", color: "#0284c7", minutes: 0, exempted: false, chapters: [] },
-          { id: "CA_P03", stream: "CA_INTER", code: "Paper 03", name: "Taxation (Income Tax & GST)", color: "#2563eb", minutes: 0, exempted: false, chapters: [] },
-          { id: "CA_P04", stream: "CA_INTER", code: "Paper 04", name: "Cost and Management Accounting", color: "#7c3aed", minutes: 0, exempted: false, chapters: [] },
-          { id: "CA_P05", stream: "CA_INTER", code: "Paper 05", name: "Auditing and Ethics", color: "#9333ea", minutes: 0, exempted: false, chapters: [] },
-          { id: "CA_P06", stream: "CA_INTER", code: "Paper 06", name: "Financial Management and Strategic Management", color: "#db2777", minutes: 0, exempted: false, chapters: [] },
+          // CA Foundation (P01 - P04)
+          { id: "CAF_P01", stream: "CA_FND", code: "P01", name: "Accounting", color: "#0284c7", minutes: 0, exempted: false, chapters: [{ id: "CAF_P01_t1", title: "Theoretical Framework", status: "Not Started" }, { id: "CAF_P01_t2", title: "Accounting Process & Trial Balance", status: "Not Started" }, { id: "CAF_P01_t3", title: "Bank Reconciliation Statement", status: "Not Started" }, { id: "CAF_P01_t4", title: "Inventories", status: "Not Started" }, { id: "CAF_P01_t5", title: "Depreciation & Amortisation", status: "Not Started" }, { id: "CAF_P01_t6", title: "Bills of Exchange & Promissory Notes", status: "Not Started" }, { id: "CAF_P01_t7", title: "Preparation of Final Accounts of Sole Proprietors", status: "Not Started" }, { id: "CAF_P01_t8", title: "Financial Statements of Not-for-Profit Organizations", status: "Not Started" }, { id: "CAF_P01_t9", title: "Incomplete Records", status: "Not Started" }, { id: "CAF_P01_t10", title: "Partnership and LLP Accounts", status: "Not Started" }, { id: "CAF_P01_t11", title: "Introduction to Company Accounts", status: "Not Started" }, { id: "CAF_P01_t12", title: "Issue, Forfeiture & Re-issue of Shares", status: "Not Started" }, { id: "CAF_P01_t13", title: "Issue of Debentures", status: "Not Started" }, { id: "CAF_P01_t14", title: "Redemption of Preference Shares & Debentures", status: "Not Started" }] },
+          { id: "CAF_P02", stream: "CA_FND", code: "P02", name: "Business Laws", color: "#0369a1", minutes: 0, exempted: false, chapters: [{ id: "CAF_P02_t1", title: "Indian Regulatory Framework", status: "Not Started" }, { id: "CAF_P02_t2", title: "The Indian Contract Act, 1872", status: "Not Started" }, { id: "CAF_P02_t3", title: "The Sale of Goods Act, 1930", status: "Not Started" }, { id: "CAF_P02_t4", title: "The Indian Partnership Act, 1932", status: "Not Started" }, { id: "CAF_P02_t5", title: "The Limited Liability Partnership Act, 2008", status: "Not Started" }, { id: "CAF_P02_t6", title: "The Companies Act, 2013", status: "Not Started" }, { id: "CAF_P02_t7", title: "The Negotiable Instruments Act, 1881", status: "Not Started" }] },
+          { id: "CAF_P03", stream: "CA_FND", code: "P03", name: "Quantitative Aptitude", color: "#0ea5e9", minutes: 0, exempted: false, chapters: [{ id: "CAF_P03_t1", title: "Ratio, Proportion, Indices & Logarithms", status: "Not Started" }, { id: "CAF_P03_t2", title: "Equations & Linear Inequalities", status: "Not Started" }, { id: "CAF_P03_t3", title: "Mathematics of Finance", status: "Not Started" }, { id: "CAF_P03_t4", title: "Permutations & Combinations", status: "Not Started" }, { id: "CAF_P03_t5", title: "Sequence & Series", status: "Not Started" }, { id: "CAF_P03_t6", title: "Sets, Relations & Functions", status: "Not Started" }, { id: "CAF_P03_t7", title: "Basic Applications of Differential & Integral Calculus", status: "Not Started" }, { id: "CAF_P03_t8", title: "Number Series, Coding-Decoding & Odd Man Out", status: "Not Started" }, { id: "CAF_P03_t9", title: "Direction Tests", status: "Not Started" }, { id: "CAF_P03_t10", title: "Seating Arrangements", status: "Not Started" }, { id: "CAF_P03_t11", title: "Blood Relations", status: "Not Started" }, { id: "CAF_P03_t12", title: "Statistical Description of Data", status: "Not Started" }, { id: "CAF_P03_t13", title: "Measures of Central Tendency & Dispersion", status: "Not Started" }, { id: "CAF_P03_t14", title: "Probability & Theoretical Distributions", status: "Not Started" }, { id: "CAF_P03_t15", title: "Correlation & Regression", status: "Not Started" }, { id: "CAF_P03_t16", title: "Index Numbers", status: "Not Started" }] },
+          { id: "CAF_P04", stream: "CA_FND", code: "P04", name: "Business Economics", color: "#38bdf8", minutes: 0, exempted: false, chapters: [{ id: "CAF_P04_t1", title: "Nature & Scope of Business Economics", status: "Not Started" }, { id: "CAF_P04_t2", title: "Theory of Demand & Supply", status: "Not Started" }, { id: "CAF_P04_t3", title: "Theory of Production & Cost", status: "Not Started" }, { id: "CAF_P04_t4", title: "Price Determination in Different Markets", status: "Not Started" }, { id: "CAF_P04_t5", title: "Business Cycles", status: "Not Started" }, { id: "CAF_P04_t6", title: "Determination of National Income", status: "Not Started" }, { id: "CAF_P04_t7", title: "Public Finance", status: "Not Started" }, { id: "CAF_P04_t8", title: "Money Market", status: "Not Started" }, { id: "CAF_P04_t9", title: "International Trade", status: "Not Started" }, { id: "CAF_P04_t10", title: "Indian Economy", status: "Not Started" }] },
 
-          { id: "CMA_P05", stream: "CMA_INTER", code: "Paper 05", name: "Business Laws and Ethics", color: "#059669", minutes: 0, exempted: false, chapters: [] },
-          { id: "CMA_P06", stream: "CMA_INTER", code: "Paper 06", name: "Financial Accounting", color: "#0d9488", minutes: 0, exempted: false, chapters: [] },
-          { id: "CMA_P07", stream: "CMA_INTER", code: "Paper 07", name: "Direct and Indirect Taxation", color: "#10b981", minutes: 0, exempted: false, chapters: [] },
-          { id: "CMA_P08", stream: "CMA_INTER", code: "Paper 08", name: "Cost Accounting", color: "#047857", minutes: 0, exempted: false, chapters: [] },
-          { id: "CMA_P09", stream: "CMA_INTER", code: "Paper 09", name: "Operations Management and Strategic Management", color: "#14b8a6", minutes: 0, exempted: false, chapters: [] },
-          { id: "CMA_P10", stream: "CMA_INTER", code: "Paper 10", name: "Corporate Accounting and Auditing", color: "#0f766e", minutes: 0, exempted: false, chapters: [] },
-          { id: "CMA_P11", stream: "CMA_INTER", code: "Paper 11", name: "Financial Management and Business Data Analytics", color: "#16a34a", minutes: 0, exempted: false, chapters: [] },
-          { id: "CMA_P12", stream: "CMA_INTER", code: "Paper 12", name: "Management Accounting", color: "#15803d", minutes: 0, exempted: false, chapters: [] }
+          // CA Intermediate (P01 - P06)
+          { id: "CA_P01", stream: "CA_INTER", code: "P01", name: "Advanced Accounting", color: "#4f46e5", minutes: 0, exempted: false, chapters: [{ id: "CA_P01_t1", title: "Framework for Preparation and Presentation", status: "Not Started" }, { id: "CA_P01_t2", title: "Accounting Standards (AS)", status: "Not Started" }, { id: "CA_P01_t3", title: "Financial Statements of Companies", status: "Not Started" }, { id: "CA_P01_t4", title: "Financial Statement Analysis", status: "Not Started" }, { id: "CA_P01_t5", title: "Buy-back of Securities", status: "Not Started" }, { id: "CA_P01_t6", title: "Amalgamation of Companies", status: "Not Started" }, { id: "CA_P01_t7", title: "Internal Reconstruction", status: "Not Started" }, { id: "CA_P01_t8", title: "Branch Accounts", status: "Not Started" }, { id: "CA_P01_t9", title: "Foreign Branch Accounts", status: "Not Started" }] },
+          { id: "CA_P02", stream: "CA_INTER", code: "P02", name: "Corporate and Other Laws", color: "#4338ca", minutes: 0, exempted: false, chapters: [{ id: "CA_P02_t1", title: "Preliminary", status: "Not Started" }, { id: "CA_P02_t2", title: "Incorporation of Company", status: "Not Started" }, { id: "CA_P02_t3", title: "Share Capital and Debentures", status: "Not Started" }, { id: "CA_P02_t4", title: "Management & Administration", status: "Not Started" }, { id: "CA_P02_t5", title: "Meetings", status: "Not Started" }, { id: "CA_P02_t6", title: "Dividends", status: "Not Started" }, { id: "CA_P02_t7", title: "Accounts & Audit", status: "Not Started" }, { id: "CA_P02_t8", title: "Indian Contract Act, 1872", status: "Not Started" }, { id: "CA_P02_t9", title: "Negotiable Instruments Act, 1881", status: "Not Started" }, { id: "CA_P02_t10", title: "LLP Act, 2008", status: "Not Started" }, { id: "CA_P02_t11", title: "Interpretation of Statutes", status: "Not Started" }] },
+          { id: "CA_P03", stream: "CA_INTER", code: "P03", name: "Taxation (Income Tax & GST)", color: "#2563eb", minutes: 0, exempted: false, chapters: [{ id: "CA_P03_t1", title: "Basic Concepts", status: "Not Started" }, { id: "CA_P03_t2", title: "Residential Status", status: "Not Started" }, { id: "CA_P03_t3", title: "Heads of Income", status: "Not Started" }, { id: "CA_P03_t4", title: "Clubbing of Income", status: "Not Started" }, { id: "CA_P03_t5", title: "Set-off & Carry Forward", status: "Not Started" }, { id: "CA_P03_t6", title: "Deductions (Chapter VI-A)", status: "Not Started" }, { id: "CA_P03_t7", title: "Return Filing", status: "Not Started" }, { id: "CA_P03_t8", title: "Framework & Structure", status: "Not Started" }, { id: "CA_P03_t9", title: "Supply under GST", status: "Not Started" }, { id: "CA_P03_t10", title: "Levy and Collection", status: "Not Started" }, { id: "CA_P03_t11", title: "Input Tax Credit (ITC)", status: "Not Started" }, { id: "CA_P03_t12", title: "Registration & Returns", status: "Not Started" }] },
+          { id: "CA_P04", stream: "CA_INTER", code: "P04", name: "Cost and Management Accounting", color: "#7c3aed", minutes: 0, exempted: false, chapters: [{ id: "CA_P04_t1", title: "Cost Concepts", status: "Not Started" }, { id: "CA_P04_t2", title: "Material Costing", status: "Not Started" }, { id: "CA_P04_t3", title: "Labour Costing", status: "Not Started" }, { id: "CA_P04_t4", title: "Overheads", status: "Not Started" }, { id: "CA_P04_t5", title: "Cost Accounting Systems", status: "Not Started" }, { id: "CA_P04_t6", title: "Job & Batch Costing", status: "Not Started" }, { id: "CA_P04_t7", title: "Process Costing", status: "Not Started" }, { id: "CA_P04_t8", title: "Joint & By-Products", status: "Not Started" }, { id: "CA_P04_t9", title: "Marginal Costing", status: "Not Started" }, { id: "CA_P04_t10", title: "Budgetary Control", status: "Not Started" }, { id: "CA_P04_t11", title: "Standard Costing", status: "Not Started" }] },
+          { id: "CA_P05", stream: "CA_INTER", code: "P05", name: "Auditing and Ethics", color: "#9333ea", minutes: 0, exempted: false, chapters: [{ id: "CA_P05_t1", title: "Nature & Objectives", status: "Not Started" }, { id: "CA_P05_t2", title: "Audit Planning", status: "Not Started" }, { id: "CA_P05_t3", title: "Internal Control", status: "Not Started" }, { id: "CA_P05_t4", title: "Audit Evidence", status: "Not Started" }, { id: "CA_P05_t5", title: "Vouching & Verification", status: "Not Started" }, { id: "CA_P05_t6", title: "Company Audit", status: "Not Started" }, { id: "CA_P05_t7", title: "Audit Report", status: "Not Started" }, { id: "CA_P05_t8", title: "Professional Ethics", status: "Not Started" }] },
+          { id: "CA_P06", stream: "CA_INTER", code: "P06", name: "FM & Strategic Management", color: "#db2777", minutes: 0, exempted: false, chapters: [{ id: "CA_P06_t1", title: "Ratio Analysis", status: "Not Started" }, { id: "CA_P06_t2", title: "Leverages", status: "Not Started" }, { id: "CA_P06_t3", title: "Cost of Capital", status: "Not Started" }, { id: "CA_P06_t4", title: "Capital Structure", status: "Not Started" }, { id: "CA_P06_t5", title: "Capital Budgeting", status: "Not Started" }, { id: "CA_P06_t6", title: "Working Capital", status: "Not Started" }, { id: "CA_P06_t7", title: "Strategic Analysis", status: "Not Started" }, { id: "CA_P06_t8", title: "Strategic Choice", status: "Not Started" }, { id: "CA_P06_t9", title: "Strategy Implementation & Control", status: "Not Started" }] },
+
+          // CA Final (P01 - P06)
+          { id: "CAFIN_P01", stream: "CA_FINAL", code: "P01", name: "Financial Reporting", color: "#6d28d9", minutes: 0, exempted: false, chapters: [{ id: "CAFIN_P01_t1", title: "Conceptual Framework", status: "Not Started" }, { id: "CAFIN_P01_t2", title: "Ind AS Overview", status: "Not Started" }, { id: "CAFIN_P01_t3", title: "Revenue Recognition", status: "Not Started" }, { id: "CAFIN_P01_t4", title: "Leases", status: "Not Started" }, { id: "CAFIN_P01_t5", title: "Business Combinations", status: "Not Started" }, { id: "CAFIN_P01_t6", title: "Consolidated Financial Statements", status: "Not Started" }, { id: "CAFIN_P01_t7", title: "Share Based Payments", status: "Not Started" }, { id: "CAFIN_P01_t8", title: "Corporate Disclosures & Reporting", status: "Not Started" }] },
+          { id: "CAFIN_P02", stream: "CA_FINAL", code: "P02", name: "Advanced Financial Management", color: "#7e22ce", minutes: 0, exempted: false, chapters: [{ id: "CAFIN_P02_t1", title: "Financial Policy Decisions", status: "Not Started" }, { id: "CAFIN_P02_t2", title: "Corporate Valuation", status: "Not Started" }, { id: "CAFIN_P02_t3", title: "Restructuring", status: "Not Started" }, { id: "CAFIN_P02_t4", title: "Advanced Capital Budgeting", status: "Not Started" }, { id: "CAFIN_P02_t5", title: "Portfolio Management", status: "Not Started" }, { id: "CAFIN_P02_t6", title: "Mutual Funds", status: "Not Started" }, { id: "CAFIN_P02_t7", title: "Mergers & Acquisitions", status: "Not Started" }, { id: "CAFIN_P02_t8", title: "Derivatives & Risk Mgmt", status: "Not Started" }, { id: "CAFIN_P02_t9", title: "Forex Risk Management", status: "Not Started" }] },
+          { id: "CAFIN_P03", stream: "CA_FINAL", code: "P03", name: "Advanced Auditing & Ethics", color: "#a21caf", minutes: 0, exempted: false, chapters: [{ id: "CAFIN_P03_t1", title: "Audit Strategy", status: "Not Started" }, { id: "CAFIN_P03_t2", title: "Risk Assessment", status: "Not Started" }, { id: "CAFIN_P03_t3", title: "Company & Group Audit", status: "Not Started" }, { id: "CAFIN_P03_t4", title: "Internal Audit", status: "Not Started" }, { id: "CAFIN_P03_t5", title: "Special & Assurance Engagements", status: "Not Started" }, { id: "CAFIN_P03_t6", title: "Professional Ethics", status: "Not Started" }, { id: "CAFIN_P03_t7", title: "Quality Management", status: "Not Started" }] },
+          { id: "CAFIN_P04", stream: "CA_FINAL", code: "P04", name: "Direct Tax & Int Taxation", color: "#be185d", minutes: 0, exempted: false, chapters: [{ id: "CAFIN_P04_t1", title: "Corporate Taxation", status: "Not Started" }, { id: "CAFIN_P04_t2", title: "Business Income", status: "Not Started" }, { id: "CAFIN_P04_t3", title: "Capital Gains", status: "Not Started" }, { id: "CAFIN_P04_t4", title: "Tax Planning", status: "Not Started" }, { id: "CAFIN_P04_t5", title: "Assessments & Appeals", status: "Not Started" }, { id: "CAFIN_P04_t6", title: "Transfer Pricing", status: "Not Started" }, { id: "CAFIN_P04_t7", title: "DTAA & Non-Resident Taxation", status: "Not Started" }] },
+          { id: "CAFIN_P05", stream: "CA_FINAL", code: "P05", name: "Indirect Tax Laws", color: "#9d174d", minutes: 0, exempted: false, chapters: [{ id: "CAFIN_P05_t1", title: "GST Framework", status: "Not Started" }, { id: "CAFIN_P05_t2", title: "Supply & ITC", status: "Not Started" }, { id: "CAFIN_P05_t3", title: "Assessment, Audit & Appeals", status: "Not Started" }, { id: "CAFIN_P05_t4", title: "Customs Law", status: "Not Started" }, { id: "CAFIN_P05_t5", title: "Import/Export Procedures", status: "Not Started" }] },
+          { id: "CAFIN_P06", stream: "CA_FINAL", code: "P06", name: "Integrated Business Solutions (IBS)", color: "#4c1d95", minutes: 0, exempted: false, chapters: [{ id: "CAFIN_P06_t1", title: "Multidisciplinary Strategy, Tax & Finance", status: "Not Started" }, { id: "CAFIN_P06_t2", title: "Case Analysis & Problem Solving", status: "Not Started" }] },
+
+          // CMA Foundation (P01 - P04)
+          { id: "CMAF_P01", stream: "CMA_FND", code: "P01", name: "Fundamentals of Business Laws & Communication", color: "#0d9488", minutes: 0, exempted: false, chapters: [{ id: "CMAF_P01_t1", title: "Introduction", status: "Not Started" }, { id: "CMAF_P01_t2", title: "The Indian Contract Act, 1872", status: "Not Started" }, { id: "CMAF_P01_t3", title: "The Sale of Goods Act, 1930", status: "Not Started" }, { id: "CMAF_P01_t4", title: "The Negotiable Instruments Act, 1881", status: "Not Started" }, { id: "CMAF_P01_t5", title: "Introduction to Business Communication", status: "Not Started" }] },
+          { id: "CMAF_P02", stream: "CMA_FND", code: "P02", name: "Fundamentals of Financial & Cost Accounting", color: "#0f766e", minutes: 0, exempted: false, chapters: [{ id: "CMAF_P02_t1", title: "Accounting Fundamentals", status: "Not Started" }, { id: "CMAF_P02_t2", title: "Bills of Exchange, Consignment & Joint Venture", status: "Not Started" }, { id: "CMAF_P02_t3", title: "Preparation of Final Accounts (Profit & Non-Profit)", status: "Not Started" }, { id: "CMAF_P02_t4", title: "Fundamentals of Cost Accounting", status: "Not Started" }] },
+          { id: "CMAF_P03", stream: "CMA_FND", code: "P03", name: "Fundamentals of Business Maths & Statistics", color: "#14b8a6", minutes: 0, exempted: false, chapters: [{ id: "CMAF_P03_t1", title: "Arithmetic", status: "Not Started" }, { id: "CMAF_P03_t2", title: "Algebra", status: "Not Started" }, { id: "CMAF_P03_t3", title: "Calculus \u2013 Application in Business", status: "Not Started" }, { id: "CMAF_P03_t4", title: "Statistical Representation of Data", status: "Not Started" }, { id: "CMAF_P03_t5", title: "Measures of Central Tendency & Dispersion", status: "Not Started" }, { id: "CMAF_P03_t6", title: "Correlation & Regression", status: "Not Started" }, { id: "CMAF_P03_t7", title: "Probability", status: "Not Started" }, { id: "CMAF_P03_t8", title: "Index Numbers & Time Series", status: "Not Started" }] },
+          { id: "CMAF_P04", stream: "CMA_FND", code: "P04", name: "Fundamentals of Business Economics & Management", color: "#2dd4bf", minutes: 0, exempted: false, chapters: [{ id: "CMAF_P04_t1", title: "Basic Concepts", status: "Not Started" }, { id: "CMAF_P04_t2", title: "Forms of Market", status: "Not Started" }, { id: "CMAF_P04_t3", title: "Money & Banking", status: "Not Started" }, { id: "CMAF_P04_t4", title: "Economic & Business Environment", status: "Not Started" }, { id: "CMAF_P04_t5", title: "Fundamentals of Management", status: "Not Started" }] },
+
+          // CMA Intermediate (P05 - P12)
+          { id: "CMA_P05", stream: "CMA_INTER", code: "P05", name: "Business Laws & Ethics", color: "#059669", minutes: 0, exempted: false, chapters: [{ id: "CMA_P05_t1", title: "Contract Act, 1872", status: "Not Started" }, { id: "CMA_P05_t2", title: "Sale of Goods Act, 1930", status: "Not Started" }, { id: "CMA_P05_t3", title: "Negotiable Instruments Act, 1881", status: "Not Started" }, { id: "CMA_P05_t4", title: "Consumer Protection Act, 2019", status: "Not Started" }, { id: "CMA_P05_t5", title: "Companies Act, 2013", status: "Not Started" }, { id: "CMA_P05_t6", title: "Ethics & Governance", status: "Not Started" }] },
+          { id: "CMA_P06", stream: "CMA_INTER", code: "P06", name: "Financial Accounting", color: "#0d9488", minutes: 0, exempted: false, chapters: [{ id: "CMA_P06_t1", title: "Fundamentals", status: "Not Started" }, { id: "CMA_P06_t2", title: "Final Accounts", status: "Not Started" }, { id: "CMA_P06_t3", title: "Bills, Consignment & Joint Venture", status: "Not Started" }, { id: "CMA_P06_t4", title: "Partnership Accounts", status: "Not Started" }, { id: "CMA_P06_t5", title: "Branch & Dept Accounts", status: "Not Started" }, { id: "CMA_P06_t6", title: "Hire Purchase", status: "Not Started" }, { id: "CMA_P06_t7", title: "Lease Accounting", status: "Not Started" }, { id: "CMA_P06_t8", title: "Insurance Claims", status: "Not Started" }, { id: "CMA_P06_t9", title: "Accounting Standards", status: "Not Started" }] },
+          { id: "CMA_P07", stream: "CMA_INTER", code: "P07", name: "Direct & Indirect Taxation", color: "#10b981", minutes: 0, exempted: false, chapters: [{ id: "CMA_P07_t1", title: "Income Tax Basics", status: "Not Started" }, { id: "CMA_P07_t2", title: "Heads of Income", status: "Not Started" }, { id: "CMA_P07_t3", title: "Total Income", status: "Not Started" }, { id: "CMA_P07_t4", title: "Assessment Procedures", status: "Not Started" }, { id: "CMA_P07_t5", title: "GST Concepts & Levy", status: "Not Started" }, { id: "CMA_P07_t6", title: "Input Tax Credit (ITC)", status: "Not Started" }, { id: "CMA_P07_t7", title: "Customs Law", status: "Not Started" }] },
+          { id: "CMA_P08", stream: "CMA_INTER", code: "P08", name: "Cost Accounting", color: "#047857", minutes: 0, exempted: false, chapters: [{ id: "CMA_P08_t1", title: "Cost Concepts", status: "Not Started" }, { id: "CMA_P08_t2", title: "Material, Labour, Overheads", status: "Not Started" }, { id: "CMA_P08_t3", title: "Cost Sheet", status: "Not Started" }, { id: "CMA_P08_t4", title: "Cost & Financial Reconciliation", status: "Not Started" }, { id: "CMA_P08_t5", title: "Integral Accounts", status: "Not Started" }, { id: "CMA_P08_t6", title: "Job & Batch Costing", status: "Not Started" }, { id: "CMA_P08_t7", title: "Contract Costing", status: "Not Started" }, { id: "CMA_P08_t8", title: "Process Costing", status: "Not Started" }] },
+          { id: "CMA_P09", stream: "CMA_INTER", code: "P09", name: "OM & Strategic Management", color: "#14b8a6", minutes: 0, exempted: false, chapters: [{ id: "CMA_P09_t1", title: "Operations Strategy", status: "Not Started" }, { id: "CMA_P09_t2", title: "Production Planning", status: "Not Started" }, { id: "CMA_P09_t3", title: "Inventory & Supply Chain", status: "Not Started" }, { id: "CMA_P09_t4", title: "Quality Management", status: "Not Started" }, { id: "CMA_P09_t5", title: "Strategic Analysis", status: "Not Started" }, { id: "CMA_P09_t6", title: "Strategic Choice & Implementation", status: "Not Started" }] },
+          { id: "CMA_P10", stream: "CMA_INTER", code: "P10", name: "Corporate Accounting & Auditing", color: "#0f766e", minutes: 0, exempted: false, chapters: [{ id: "CMA_P10_t1", title: "Shares & Debentures", status: "Not Started" }, { id: "CMA_P10_t2", title: "Amalgamation & Reconstruction", status: "Not Started" }, { id: "CMA_P10_t3", title: "Consolidation", status: "Not Started" }, { id: "CMA_P10_t4", title: "Cash Flow", status: "Not Started" }, { id: "CMA_P10_t5", title: "Audit Framework", status: "Not Started" }, { id: "CMA_P10_t6", title: "Internal Control", status: "Not Started" }, { id: "CMA_P10_t7", title: "Audit Reporting", status: "Not Started" }] },
+          { id: "CMA_P11", stream: "CMA_INTER", code: "P11", name: "FM & Business Data Analytics", color: "#16a34a", minutes: 0, exempted: false, chapters: [{ id: "CMA_P11_t1", title: "Decisions & Leverages", status: "Not Started" }, { id: "CMA_P11_t2", title: "Capital Budgeting", status: "Not Started" }, { id: "CMA_P11_t3", title: "Cost of Capital", status: "Not Started" }, { id: "CMA_P11_t4", title: "Working Capital", status: "Not Started" }, { id: "CMA_P11_t5", title: "Data Analytics & Visualization", status: "Not Started" }, { id: "CMA_P11_t6", title: "Business Intelligence", status: "Not Started" }] },
+          { id: "CMA_P12", stream: "CMA_INTER", code: "P12", name: "Management Accounting", color: "#15803d", minutes: 0, exempted: false, chapters: [{ id: "CMA_P12_t1", title: "Marginal Costing", status: "Not Started" }, { id: "CMA_P12_t2", title: "ABC Analysis", status: "Not Started" }, { id: "CMA_P12_t3", title: "Decision Making", status: "Not Started" }, { id: "CMA_P12_t4", title: "Budgetary Control", status: "Not Started" }, { id: "CMA_P12_t5", title: "Standard Costing & Variance Analysis", status: "Not Started" }, { id: "CMA_P12_t6", title: "Responsibility Accounting", status: "Not Started" }, { id: "CMA_P12_t7", title: "Performance Measurement", status: "Not Started" }] },
+
+          // CMA Final (P13 - P20)
+          { id: "CMAFIN_P13", stream: "CMA_FINAL", code: "P13", name: "Corporate & Economic Laws", color: "#4d7c0f", minutes: 0, exempted: false, chapters: [{ id: "CMAFIN_P13_t1", title: "Companies Act", status: "Not Started" }, { id: "CMAFIN_P13_t2", title: "Corporate Governance", status: "Not Started" }, { id: "CMAFIN_P13_t3", title: "SEBI Regulations", status: "Not Started" }, { id: "CMAFIN_P13_t4", title: "Competition Law", status: "Not Started" }, { id: "CMAFIN_P13_t5", title: "FEMA", status: "Not Started" }, { id: "CMAFIN_P13_t6", title: "Insolvency & Bankruptcy Code (IBC)", status: "Not Started" }] },
+          { id: "CMAFIN_P14", stream: "CMA_FINAL", code: "P14", name: "Strategic Financial Management", color: "#65a30d", minutes: 0, exempted: false, chapters: [{ id: "CMAFIN_P14_t1", title: "Financial Strategy", status: "Not Started" }, { id: "CMAFIN_P14_t2", title: "Investment Decisions", status: "Not Started" }, { id: "CMAFIN_P14_t3", title: "Corporate Valuation", status: "Not Started" }, { id: "CMAFIN_P14_t4", title: "M&A", status: "Not Started" }, { id: "CMAFIN_P14_t5", title: "Risk Management", status: "Not Started" }, { id: "CMAFIN_P14_t6", title: "Derivatives", status: "Not Started" }, { id: "CMAFIN_P14_t7", title: "International Finance", status: "Not Started" }] },
+          { id: "CMAFIN_P15", stream: "CMA_FINAL", code: "P15", name: "Direct Tax & Int Taxation", color: "#3f6212", minutes: 0, exempted: false, chapters: [{ id: "CMAFIN_P15_t1", title: "Corporate Taxation", status: "Not Started" }, { id: "CMAFIN_P15_t2", title: "Tax Planning", status: "Not Started" }, { id: "CMAFIN_P15_t3", title: "Assessments", status: "Not Started" }, { id: "CMAFIN_P15_t4", title: "International Taxation", status: "Not Started" }, { id: "CMAFIN_P15_t5", title: "Transfer Pricing", status: "Not Started" }, { id: "CMAFIN_P15_t6", title: "DTAA", status: "Not Started" }] },
+          { id: "CMAFIN_P16", stream: "CMA_FINAL", code: "P16", name: "Strategic Cost Management", color: "#166534", minutes: 0, exempted: false, chapters: [{ id: "CMAFIN_P16_t1", title: "Strategic Costing", status: "Not Started" }, { id: "CMAFIN_P16_t2", title: "Activity Based Costing (ABC)", status: "Not Started" }, { id: "CMAFIN_P16_t3", title: "Target & Life Cycle Costing", status: "Not Started" }, { id: "CMAFIN_P16_t4", title: "Kaizen", status: "Not Started" }, { id: "CMAFIN_P16_t5", title: "Transfer Pricing", status: "Not Started" }, { id: "CMAFIN_P16_t6", title: "Lean Management", status: "Not Started" }] },
+          { id: "CMAFIN_P17", stream: "CMA_FINAL", code: "P17", name: "Cost & Management Audit", color: "#15803d", minutes: 0, exempted: false, chapters: [{ id: "CMAFIN_P17_t1", title: "Cost Audit Framework & Standards", status: "Not Started" }, { id: "CMAFIN_P17_t2", title: "Management & Internal Audit", status: "Not Started" }, { id: "CMAFIN_P17_t3", title: "Audit Planning", status: "Not Started" }, { id: "CMAFIN_P17_t4", title: "Reporting", status: "Not Started" }] },
+          { id: "CMAFIN_P18", stream: "CMA_FINAL", code: "P18", name: "Corporate Financial Reporting", color: "#047857", minutes: 0, exempted: false, chapters: [{ id: "CMAFIN_P18_t1", title: "Ind AS Framework", status: "Not Started" }, { id: "CMAFIN_P18_t2", title: "Revenue & Leases", status: "Not Started" }, { id: "CMAFIN_P18_t3", title: "Group Consolidation", status: "Not Started" }, { id: "CMAFIN_P18_t4", title: "Financial Instruments", status: "Not Started" }, { id: "CMAFIN_P18_t5", title: "Disclosures & Sustainability", status: "Not Started" }] },
+          { id: "CMAFIN_P19", stream: "CMA_FINAL", code: "P19", name: "Indirect Tax Laws & Practice", color: "#065f46", minutes: 0, exempted: false, chapters: [{ id: "CMAFIN_P19_t1", title: "GST Procedures", status: "Not Started" }, { id: "CMAFIN_P19_t2", title: "GST Audit & Appeals", status: "Not Started" }, { id: "CMAFIN_P19_t3", title: "Customs Law", status: "Not Started" }, { id: "CMAFIN_P19_t4", title: "Foreign Trade Policy", status: "Not Started" }] },
+          { id: "CMAFIN_P20", stream: "CMA_FINAL", code: "P20", name: "Electives (SPM/BV, RMBI, Entrep.)", color: "#14532d", minutes: 0, exempted: false, chapters: [{ id: "CMAFIN_P20_t1", title: "P20A: SPM & Business Valuation", status: "Not Started" }, { id: "CMAFIN_P20_t2", title: "P20B: Risk Management in Banking & Insurance", status: "Not Started" }, { id: "CMAFIN_P20_t3", title: "P20C: Entrepreneurship & Startup", status: "Not Started" }] },
+
+          // ACCA Foundations (F1 - F3)
+          { id: "ACCA_F1", stream: "ACCA_FND", code: "F1", name: "Accounts Preparation", color: "#e11d48", minutes: 0, exempted: false, chapters: [] },
+          { id: "ACCA_F2", stream: "ACCA_FND", code: "F2", name: "Management Information", color: "#be123c", minutes: 0, exempted: false, chapters: [] },
+          { id: "ACCA_F3", stream: "ACCA_FND", code: "F3", name: "Decision Making with Data", color: "#9f1239", minutes: 0, exempted: false, chapters: [] },
+
+          // ACCA Knowledge (K1 - K3)
+          { id: "ACCA_K1", stream: "ACCA_KNOW", code: "K1", name: "Financial Accounting", color: "#d97706", minutes: 0, exempted: false, chapters: [] },
+          { id: "ACCA_K2", stream: "ACCA_KNOW", code: "K2", name: "Management Accounting", color: "#b45309", minutes: 0, exempted: false, chapters: [] },
+          { id: "ACCA_K3", stream: "ACCA_KNOW", code: "K3", name: "Business Law", color: "#92400e", minutes: 0, exempted: false, chapters: [] },
+
+          // ACCA Expertise (E1 - E5)
+          { id: "ACCA_E1", stream: "ACCA_EXP", code: "E1", name: "Taxation", color: "#ea580c", minutes: 0, exempted: false, chapters: [] },
+          { id: "ACCA_E2", stream: "ACCA_EXP", code: "E2", name: "Financial Reporting", color: "#c2410c", minutes: 0, exempted: false, chapters: [] },
+          { id: "ACCA_E3", stream: "ACCA_EXP", code: "E3", name: "Audit, Risk and Control", color: "#9a3412", minutes: 0, exempted: false, chapters: [] },
+          { id: "ACCA_E4", stream: "ACCA_EXP", code: "E4", name: "Finance and Investment", color: "#f97316", minutes: 0, exempted: false, chapters: [] },
+          { id: "ACCA_E5", stream: "ACCA_EXP", code: "E5", name: "Performance with Data Analysis", color: "#fb923c", minutes: 0, exempted: false, chapters: [] },
+
+          // ACCA Strategic Professional (S1, S2, Options)
+          { id: "ACCA_S1", stream: "ACCA_SP", code: "S1", name: "Business and Sustainability Reporting", color: "#dc2626", minutes: 0, exempted: false, chapters: [] },
+          { id: "ACCA_S2", stream: "ACCA_SP", code: "S2", name: "Strategic Business Leader", color: "#b91c1c", minutes: 0, exempted: false, chapters: [] },
+          { id: "ACCA_OPT", stream: "ACCA_SP", code: "Options", name: "Options Exam (Choose 1)", color: "#991b1b", minutes: 0, exempted: false, chapters: [
+            { id: "ACCA_OPT_t1", title: "SAA: Audit and Assurance Professional", status: "Not Started" },
+            { id: "ACCA_OPT_t2", title: "SCF: Corporate Finance Professional", status: "Not Started" },
+            { id: "ACCA_OPT_t3", title: "SDS: Data Science Professional", status: "Not Started" },
+            { id: "ACCA_OPT_t4", title: "SPI: Performance and Insights Professional", status: "Not Started" },
+            { id: "ACCA_OPT_t5", title: "STA: Taxation Advisory Professional", status: "Not Started" }
+          ] }
         ];
       }
 
@@ -889,12 +1418,31 @@
         intervalId: null
       };
 
+      const THEME_KEY = "ca_cma_theme_v1";
+
+      function applyTheme(theme) {
+        const isDark = theme === "dark";
+        document.documentElement.classList.toggle("dark", isDark);
+        document.querySelectorAll(".theme-icon").forEach(ic => {
+          ic.className = isDark ? "fa-solid fa-sun text-amber-400 theme-icon" : "fa-solid fa-moon theme-icon";
+        });
+        document.querySelectorAll(".theme-label").forEach(lb => {
+          lb.textContent = isDark ? "Beige" : "Dark";
+        });
+      }
+
+      function toggleTheme() {
+        const next = document.documentElement.classList.contains("dark") ? "light" : "dark";
+        safeSetItem(THEME_KEY, next);
+        applyTheme(next);
+      }
+
       function loadAppState() {
         try {
           const raw = safeGetItem(STORAGE_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
-            if (parsed && Array.isArray(parsed.users) && parsed.users.length === 4) {
+            if (parsed && Array.isArray(parsed.users) && parsed.users.length >= 1) {
               appState.users = parsed.users.map((u, idx) => ({ ...u, pin: u.pin || ["1111", "2222", "3333", "4444"][idx] || "1234", todos: Array.isArray(u.todos) ? u.todos : [] }));
               appState.activeUserId = parsed.activeUserId || parsed.users[0].id;
               appState.roomPosts = Array.isArray(parsed.roomPosts) ? parsed.roomPosts : [];
@@ -1267,19 +1815,19 @@
         container.innerHTML = appState.users
           .map((u, idx) => {
             const isActive = u.id === appState.activeUserId;
-            const streamLabel = u.stream === "CA_INTER" ? "CA" : u.stream === "CMA_INTER" ? "CMA" : "CA+CMA";
+            const streamLabel = (STREAM_META[u.stream] && STREAM_META[u.stream].short) || "CA+CMA";
             return `
               <button type="button" data-action="switch-user" data-user-id="${u.id}"
-                class="flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition border ${
+                class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap transition border ${
                   isActive
                     ? "bg-indigo-600 text-white border-indigo-600 shadow-sm"
                     : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
                 }">
-                <span class="w-6 h-6 rounded-lg ${isActive ? "bg-white/20 text-white" : u.avatarColor + " text-white"} flex items-center justify-center text-[10px] font-extrabold">
+                <span class="w-5 h-5 rounded-md ${isActive ? "bg-white/20 text-white" : u.avatarColor + " text-white"} flex items-center justify-center text-[9px] font-extrabold">
                   U${idx + 1}
                 </span>
                 <span>${escapeHtml(u.name)}</span>
-                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${
+                <span class="px-1 py-0.5 rounded text-[9px] font-bold ${
                   isActive ? "bg-indigo-800 text-indigo-100" : "bg-slate-200 text-slate-600"
                 }">${streamLabel}</span>
               </button>
@@ -1302,16 +1850,9 @@
 
         const streamBadge = document.getElementById("heroStreamBadge");
         const papersBadge = document.getElementById("heroPapersBadge");
-        if (user.stream === "CA_INTER") {
-          streamBadge.textContent = "CA Intermediate";
-          papersBadge.textContent = "Paper 01 – Paper 06";
-        } else if (user.stream === "CMA_INTER") {
-          streamBadge.textContent = "CMA Intermediate";
-          papersBadge.textContent = "Paper 05 – Paper 12";
-        } else {
-          streamBadge.textContent = "CA & CMA Intermediate";
-          papersBadge.textContent = "CA P01–P06 & CMA P05–P12";
-        }
+        const meta = STREAM_META[user.stream] || STREAM_META.BOTH;
+        streamBadge.textContent = meta.label;
+        papersBadge.textContent = meta.range;
 
         document.getElementById("kpiSyllabusPct").textContent = `${metrics.syllabusPct}%`;
         document.getElementById("kpiChaptersCount").textContent = `${metrics.completedChapters}/${metrics.totalChapters} Chapters`;
@@ -1328,6 +1869,10 @@
         const myRank = ranked.findIndex(r => r.id === user.id) + 1;
         document.getElementById("kpiGroupRank").textContent = `#${myRank}`;
         document.getElementById("kpiRoomTodayTotal").textContent = `Room: ${(roomTodayMins / 60).toFixed(1)}h today`;
+        const uCount = appState.users.length;
+        const hsc = document.getElementById("headerSeatsCount"); if (hsc) hsc.textContent = `${uCount} Seat${uCount === 1 ? "" : "s"}`;
+        const kuc = document.getElementById("kpiUsersCount"); if (kuc) kuc.textContent = String(uCount);
+        const rdc = document.getElementById("roomDesksSeatsCount"); if (rdc) rdc.textContent = String(uCount);
 
         updateExamCountdownUI();
       }
@@ -1345,7 +1890,7 @@
 
         document.getElementById("roomStatsTodayHours").textContent = `${(totalTodayMins / 60).toFixed(1)} hrs`;
         document.getElementById("roomStatsAllHours").textContent = `${(totalAllMins / 60).toFixed(1)} hrs`;
-        document.getElementById("roomStatsActiveCount").textContent = `${activeTodayCount} / 4`;
+        document.getElementById("roomStatsActiveCount").textContent = `${activeTodayCount} / ${appState.users.length}`;
 
         // 4-Seat Virtual Desks
         const desksGrid = document.getElementById("roomDesksGrid");
@@ -1353,7 +1898,7 @@
           .map(({ user, slot, metrics }) => {
             const isActive = user.id === appState.activeUserId;
             const studiedToday = metrics.todayMinutes > 0;
-            const streamShort = user.stream === "CA_INTER" ? "CA Inter" : user.stream === "CMA_INTER" ? "CMA Inter" : "CA + CMA";
+            const streamShort = (STREAM_META[user.stream] && STREAM_META[user.stream].label) || "CA + CMA";
             return `
               <button type="button" data-action="switch-user-and-dashboard" data-user-id="${user.id}"
                 class="text-left p-4 rounded-2xl border transition flex flex-col justify-between gap-3 ${
@@ -1468,12 +2013,8 @@
         tbody.innerHTML = rankedUsers
           .map(({ user, slot, metrics }, rankIdx) => {
             const isCurrent = user.id === appState.activeUserId;
-            const streamBadge =
-              user.stream === "CA_INTER"
-                ? '<span class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-indigo-100 text-indigo-700">CA</span>'
-                : user.stream === "CMA_INTER"
-                ? '<span class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-emerald-100 text-emerald-700">CMA</span>'
-                : '<span class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-purple-100 text-purple-700">Both</span>';
+            const mInfo = STREAM_META[user.stream] || STREAM_META.BOTH;
+            const streamBadge = `<span class="px-2 py-0.5 rounded-lg text-[10px] font-bold ${mInfo.badge}">${mInfo.short}</span>`;
 
             return `
               <tr class="${isCurrent ? "bg-indigo-50/60" : "hover:bg-slate-50"} transition">
@@ -1514,7 +2055,7 @@
 
         const optionsHtml = visiblePapers
           .map(p => {
-            const prefix = user.stream === "BOTH" ? `[${p.stream === "CA_INTER" ? "CA" : "CMA"}] ` : "";
+            const prefix = user.stream === "BOTH" ? `[${(STREAM_META[p.stream] && STREAM_META[p.stream].short) || p.stream}] ` : "";
             return `<option value="${p.id}">${prefix}${p.code}: ${escapeHtml(p.name)}</option>`;
           })
           .join("");
@@ -1529,19 +2070,15 @@
         manualSelect.innerHTML = optionsHtml;
         if (visiblePapers.some(p => p.id === prevManualVal)) manualSelect.value = prevManualVal;
 
-        document.getElementById("dashboardStreamBadge").textContent =
-          user.stream === "CA_INTER"
-            ? "CA Inter (P01–P06)"
-            : user.stream === "CMA_INTER"
-            ? "CMA Inter (P05–P12)"
-            : "CA & CMA Inter";
+        const dMeta = STREAM_META[user.stream] || STREAM_META.BOTH;
+        document.getElementById("dashboardStreamBadge").textContent = dMeta.label + " (" + dMeta.range + ")";
 
         const barsContainer = document.getElementById("dashboardPaperBars");
         barsContainer.innerHTML = visiblePapers
           .map(paper => {
             const prog = calculatePaperProgress(paper);
             const hrs = (Number(paper.minutes || 0) / 60).toFixed(1);
-            const streamTag = paper.stream === "CA_INTER" ? "CA" : "CMA";
+            const streamTag = (STREAM_META[paper.stream] && STREAM_META[paper.stream].short) || paper.stream;
             return `
               <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 ${paper.exempted ? "opacity-60" : ""}">
                 <div class="flex items-center justify-between gap-2 text-xs mb-1.5">
@@ -1640,15 +2177,8 @@
         const searchTerm = (appState.syllabusSearch || "").trim().toLowerCase();
         const statusFilter = appState.syllabusStatusFilter || "ALL";
 
-        ["ALL", "CA_INTER", "CMA_INTER"].forEach(key => {
-          const pill = document.getElementById(`filterPill-${key}`);
-          if (!pill) return;
-          if (filter === key) {
-            pill.className = "px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm transition";
-          } else {
-            pill.className = "px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
-          }
-        });
+        const courseSel = document.getElementById("syllabusCourseFilter");
+        if (courseSel && courseSel.value !== filter) courseSel.value = filter;
 
         let papersToShow =
           filter === "ALL" ? user.papers : user.papers.filter(p => p.stream === filter);
@@ -1676,11 +2206,9 @@
           .map(paper => {
             const prog = calculatePaperProgress(paper);
             const hrs = (Number(paper.minutes || 0) / 60).toFixed(1);
-            const streamBadgeClass =
-              paper.stream === "CA_INTER"
-                ? "bg-indigo-100 text-indigo-700"
-                : "bg-emerald-100 text-emerald-700";
-            const streamText = paper.stream === "CA_INTER" ? "CA Inter" : "CMA Inter";
+            const pMeta = STREAM_META[paper.stream] || STREAM_META.BOTH;
+            const streamBadgeClass = pMeta.badge;
+            const streamText = pMeta.label;
 
             const filteredChapters = paper.chapters.filter(ch => {
               const matchesStatus = statusFilter === "ALL" || ch.status === statusFilter;
@@ -1764,12 +2292,30 @@
                   </div>
                 </div>
 
-                <form data-action="add-chapter-form" data-paper-id="${paper.id}" class="px-4 py-3 bg-slate-50 border-t border-slate-100 flex items-center gap-2">
-                  <input type="text" name="chapterTitle" required placeholder="Add chapter / topic for ${paper.code}..."
-                    class="flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-800 focus:outline-none focus:border-indigo-500" />
-                  <button type="submit" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold whitespace-nowrap transition">
-                    + Add Chapter
-                  </button>
+                <form data-action="add-chapter-form" data-paper-id="${paper.id}" class="px-4 py-3 bg-slate-50 border-t border-slate-100 space-y-2">
+                  ${(() => {
+                    const sections = BUILTIN_CHAPTERS[paper.id];
+                    if (!sections || Object.keys(sections).length === 0) return "";
+                    const opts = Object.entries(sections)
+                      .map(([secName, topics]) => {
+                        const topicOpts = (topics || [])
+                          .map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`)
+                          .join("");
+                        return `<optgroup label="${escapeHtml(secName)}"><option value="${escapeHtml(secName)}">📌 Section: ${escapeHtml(secName)}</option>${topicOpts}</optgroup>`;
+                      })
+                      .join("");
+                    return `<select data-action="pick-builtin-chapter" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 focus:outline-none focus:border-indigo-500">
+                      <option value="">-- Select built-in chapter / section (${paper.code}) --</option>
+                      ${opts}
+                    </select>`;
+                  })()}
+                  <div class="flex items-center gap-2">
+                    <input type="text" name="chapterTitle" required placeholder="Or type custom chapter name for ${paper.code}..."
+                      class="flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-800 focus:outline-none focus:border-indigo-500" />
+                    <button type="submit" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold whitespace-nowrap transition">
+                      + Add Chapter
+                    </button>
+                  </div>
                 </form>
               </div>
             `;
@@ -1858,7 +2404,7 @@
           `<option value="General">General</option>` +
           visiblePapers
             .map(p => {
-              const prefix = user.stream === "BOTH" ? (p.stream === "CA_INTER" ? "CA " : "CMA ") : "";
+              const prefix = user.stream === "BOTH" ? ((STREAM_META[p.stream] && STREAM_META[p.stream].short) || "") + " " : "";
               return `<option value="${prefix}${p.code}">${prefix}${p.code}</option>`;
             })
             .join("");
@@ -1933,7 +2479,7 @@
           ];
 
           appState.users.forEach(u => {
-            const streamLabel = u.stream === "CA_INTER" ? "CA Inter" : u.stream === "CMA_INTER" ? "CMA Inter" : "CA + CMA";
+            const streamLabel = (STREAM_META[u.stream] && STREAM_META[u.stream].label) || "CA + CMA";
 
             // Study Logs
             (u.logs || []).forEach(l => {
@@ -2117,32 +2663,32 @@
           return;
         }
         screen.classList.remove("hidden");
-        const grid = document.getElementById("loginUserGrid");
-        if (grid) {
-          grid.innerHTML = appState.users.map((u, idx) => {
-            const selected = u.id === appState.selectedLoginUserId;
-            const streamShort = u.stream === "CA_INTER" ? "CA Inter" : u.stream === "CMA_INTER" ? "CMA Inter" : "CA + CMA";
-            return `
-              <button type="button" data-action="select-login-user" data-user-id="${u.id}"
-                class="p-4 rounded-2xl border text-center transition flex flex-col items-center gap-2 ${
-                  selected
-                    ? "bg-indigo-50 border-indigo-600 ring-2 ring-indigo-600/20 shadow-sm"
-                    : "bg-slate-50 border-slate-200 hover:border-indigo-300 hover:bg-white"
-                }">
-                <span class="w-11 h-11 rounded-xl ${u.avatarColor} text-white font-extrabold text-sm flex items-center justify-center shadow-sm">
-                  U${idx + 1}
-                </span>
-                <div class="min-w-0 w-full">
-                  <div class="text-xs sm:text-sm font-extrabold text-slate-900 truncate">${escapeHtml(u.name)}</div>
-                  <div class="text-[10px] font-bold text-slate-500">${streamShort}</div>
-                </div>
-              </button>
-            `;
+        const sel = document.getElementById("loginUserSelect");
+        if (sel) {
+          sel.innerHTML = appState.users.map((u, idx) => {
+            const streamShort = (STREAM_META[u.stream] && STREAM_META[u.stream].label) || "CA + CMA";
+            return `<option value="${u.id}" ${u.id === appState.selectedLoginUserId ? "selected" : ""}>U${idx + 1} — ${escapeHtml(u.name)} (${streamShort})</option>`;
           }).join("");
         }
-        const selectedUser = appState.users.find(u => u.id === appState.selectedLoginUserId) || appState.users[0];
-        const label = document.getElementById("loginSelectedUserLabel");
-        if (label) label.textContent = selectedUser.name;
+      }
+
+      let pendingPinAction = null;
+
+      function openPinGate(title, message, onVerified) {
+        pendingPinAction = onVerified;
+        document.getElementById("pinGateTitle").innerHTML = `<i class="fa-solid fa-lock text-indigo-600"></i> ${escapeHtml(title)}`;
+        document.getElementById("pinGateMessage").textContent = message;
+        const input = document.getElementById("pinGateInput");
+        input.value = "";
+        const err = document.getElementById("pinGateError");
+        err.classList.add("hidden");
+        document.getElementById("pinGateModal").classList.remove("hidden");
+        setTimeout(() => input.focus(), 50);
+      }
+
+      function closePinGate() {
+        pendingPinAction = null;
+        document.getElementById("pinGateModal").classList.add("hidden");
       }
 
       function renderAll() {
@@ -2215,6 +2761,96 @@
             saveAppState();
             renderAll();
             showToast(`Opened ${getActiveUser().name}'s desk`, "info");
+            break;
+          }
+
+          case "open-setup-guide": {
+            const sm = document.getElementById("settingsModal");
+            if (sm) sm.classList.add("hidden");
+            document.getElementById("setupGuideModal").classList.remove("hidden");
+            break;
+          }
+
+          case "close-setup-guide": {
+            document.getElementById("setupGuideModal").classList.add("hidden");
+            break;
+          }
+
+          case "open-settings-modal": {
+            document.getElementById("settingsModal").classList.remove("hidden");
+            break;
+          }
+
+          case "close-settings-modal": {
+            document.getElementById("settingsModal").classList.add("hidden");
+            break;
+          }
+
+          case "close-pin-gate": {
+            closePinGate();
+            break;
+          }
+
+          case "settings-profile": {
+            document.getElementById("settingsModal").classList.add("hidden");
+            const user = getActiveUser();
+            openPinGate(
+              "Verify PIN — Edit Profile",
+              `Enter the room PIN or active user PIN to edit profile settings.`,
+              () => {
+                document.getElementById("editUserName").value = user.name;
+                document.getElementById("editUserStream").value = user.stream;
+                document.getElementById("editUserExamDate").value = user.examDate || "";
+                document.getElementById("editUserDailyGoal").value = user.dailyGoal || 8;
+                document.getElementById("editUserPin").value = user.pin || "";
+                document.getElementById("profileModal").classList.remove("hidden");
+              }
+            );
+            break;
+          }
+
+          case "settings-export-csv": {
+            document.getElementById("settingsModal").classList.add("hidden");
+            const user = getActiveUser();
+            openPinGate(
+              "Verify PIN — Export CSV",
+              `Enter the room PIN or active user PIN to export study data as .csv.`,
+              () => {
+                exportRoomToCSV();
+              }
+            );
+            break;
+          }
+
+          case "settings-reset": {
+            document.getElementById("settingsModal").classList.add("hidden");
+            const user = getActiveUser();
+            openPinGate(
+              "Verify PIN — Reset Data",
+              `Enter the room PIN or active user PIN before opening the reset confirmation dialog.`,
+              () => {
+                document.getElementById("resetModal").classList.remove("hidden");
+              }
+            );
+            break;
+          }
+
+          case "settings-add-user": {
+            document.getElementById("settingsModal").classList.add("hidden");
+            const nextNum = appState.users.length + 1;
+            document.getElementById("newUserName").value = `User ${nextNum}`;
+            document.getElementById("newUserPin").value = "";
+            document.getElementById("addUserModal").classList.remove("hidden");
+            break;
+          }
+
+          case "close-add-user-modal": {
+            document.getElementById("addUserModal").classList.add("hidden");
+            break;
+          }
+
+          case "toggle-theme": {
+            toggleTheme();
             break;
           }
 
@@ -2490,6 +3126,34 @@
       document.addEventListener("change", function (event) {
         const target = event.target;
 
+        if (target.id === "loginUserSelect") {
+          appState.selectedLoginUserId = target.value;
+          const errEl = document.getElementById("loginErrorText");
+          if (errEl) errEl.classList.add("hidden");
+          const pinInput = document.getElementById("loginPinInput");
+          if (pinInput) pinInput.value = "";
+          return;
+        }
+
+        if (target.matches("[data-action='pick-builtin-chapter']")) {
+          const val = target.value;
+          const form = target.closest("form");
+          if (val && form) {
+            const input = form.querySelector("input[name='chapterTitle']");
+            if (input) {
+              input.value = val;
+              input.focus();
+            }
+          }
+          return;
+        }
+
+        if (target.id === "syllabusCourseFilter") {
+          appState.syllabusFilter = target.value;
+          renderSyllabusTab();
+          return;
+        }
+
         if (target.id === "syllabusStatusFilter") {
           appState.syllabusStatusFilter = target.value;
           renderSyllabusTab();
@@ -2516,6 +3180,43 @@
 
       document.addEventListener("submit", function (event) {
         const form = event.target;
+
+        if (form.id === "pinGateForm") {
+          event.preventDefault();
+          const val = (document.getElementById("pinGateInput").value || "").trim();
+          const user = getActiveUser();
+          const userPin = String(user.pin || "1234");
+          if (val !== SETTINGS_PIN && val !== userPin) {
+            const err = document.getElementById("pinGateError");
+            err.textContent = "Incorrect PIN. Enter the room Settings PIN or your active user PIN.";
+            err.classList.remove("hidden");
+            return;
+          }
+          const cb = pendingPinAction;
+          closePinGate();
+          if (typeof cb === "function") cb();
+          return;
+        }
+
+        if (form.id === "addUserForm") {
+          event.preventDefault();
+          const colors = ["bg-indigo-600", "bg-emerald-600", "bg-sky-600", "bg-purple-600", "bg-rose-600", "bg-amber-600", "bg-teal-600"];
+          const idx = appState.users.length;
+          const newUser = createCleanUser(idx);
+          newUser.id = `user_${Date.now()}_${idx + 1}`;
+          newUser.name = document.getElementById("newUserName").value.trim() || `User ${idx + 1}`;
+          newUser.stream = document.getElementById("newUserStream").value || "CA_INTER";
+          newUser.dailyGoal = parseFloat(document.getElementById("newUserDailyGoal").value) || 8.0;
+          newUser.pin = (document.getElementById("newUserPin").value || "").trim() || "1234";
+          newUser.avatarColor = colors[idx % colors.length];
+          appState.users.push(newUser);
+          saveAppState();
+          document.getElementById("addUserModal").classList.add("hidden");
+          renderAll();
+          renderLoginScreen();
+          showToast(`Added ${newUser.name} to the room!`);
+          return;
+        }
 
         if (form.id === "loginForm") {
           event.preventDefault();
@@ -2595,6 +3296,8 @@
               status: "Not Started"
             });
             input.value = "";
+            const bSel = form.querySelector("select[data-action='pick-builtin-chapter']");
+            if (bSel) bSel.value = "";
             saveAppState();
             renderAll();
             showToast(`Chapter added to ${paper.code}`);
@@ -2673,6 +3376,9 @@
       });
 
       function initApp() {
+        const savedTheme = safeGetItem(THEME_KEY);
+        if (!savedTheme) safeSetItem(THEME_KEY, "light");
+        applyTheme("light");
         loadAppState();
         updateStudyTimerDisplay();
         renderAll();
