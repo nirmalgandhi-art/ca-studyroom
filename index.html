@@ -214,6 +214,8 @@
       color: #f8fafc !important;
     }
     html.dark .text-indigo-700,
+    html.dark #heroAnimeQuote,
+    html.dark #roomAnimeBanner,
     html.dark .text-indigo-800,
     html.dark .text-indigo-600 {
       color: #a5b4fc !important;
@@ -451,6 +453,7 @@
               </button>
             </div>
             <p id="heroCountdownHint" class="text-[10px] text-slate-500 leading-none">Pick a target date to start countdown</p>
+            <p id="heroAnimeQuote" class="text-[10px] font-semibold text-indigo-700 leading-tight mt-1 italic"></p>
           </div>
 
           <div class="grid grid-cols-4 gap-2 text-center">
@@ -607,6 +610,7 @@
               <i class="fa-solid fa-comments text-indigo-600"></i> Room Check-In & Noticeboard
             </h3>
             <p class="text-xs text-slate-500">Post a quick study target, doubt reminder, or motivation for the group.</p>
+            <p id="roomAnimeBanner" class="text-[11px] font-semibold text-indigo-700 mt-1.5"></p>
           </div>
 
           <form id="roomPostForm" class="flex items-center gap-2 mb-4">
@@ -1091,6 +1095,11 @@
           <span class="flex items-center gap-2.5"><i class="fa-solid fa-file-csv text-sm"></i> Export Data to .CSV</span>
           <i class="fa-solid fa-lock text-[10px] opacity-70" title="PIN protected"></i>
         </button>
+        <button type="button" data-action="settings-import-csv" class="w-full p-3.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-bold flex items-center justify-between transition">
+          <span class="flex items-center gap-2.5"><i class="fa-solid fa-file-import text-sm"></i> Import Data from .CSV</span>
+          <i class="fa-solid fa-lock text-[10px] opacity-70" title="PIN protected"></i>
+        </button>
+        <input type="file" id="csvImportInput" accept=".csv,text/csv" class="hidden" />
         <button type="button" data-action="settings-reset" class="w-full p-3.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold flex items-center justify-between transition">
           <span class="flex items-center gap-2.5"><i class="fa-solid fa-rotate-right text-sm"></i> Reset Study Data</span>
           <i class="fa-solid fa-lock text-[10px] opacity-70" title="PIN protected"></i>
@@ -1315,7 +1324,7 @@
           { id: "CMAF_P04", stream: "CMA_FND", code: "P04", name: "Fundamentals of Business Economics & Management", color: "#2dd4bf", minutes: 0, exempted: false, chapters: [{ id: "CMAF_P04_t1", title: "Basic Concepts", status: "Not Started" }, { id: "CMAF_P04_t2", title: "Forms of Market", status: "Not Started" }, { id: "CMAF_P04_t3", title: "Money & Banking", status: "Not Started" }, { id: "CMAF_P04_t4", title: "Economic & Business Environment", status: "Not Started" }, { id: "CMAF_P04_t5", title: "Fundamentals of Management", status: "Not Started" }] },
 
           // CMA Intermediate (P05 - P12)
-          { id: "CMA_P05", stream: "CMA_INTER", code: "P05", name: "Business Laws & Ethics", color: "#059669", minutes: 0, exempted: false, chapters: [{ id: "CMA_P05_t1", title: "Contract Act, 1872", status: "Not Started" }, { id: "CMA_P05_t2", title: "Sale of Goods Act, 1930", status: "Not Started" }, { id: "CMA_P05_t3", title: "Negotiable Instruments Act, 1881", status: "Not Started" }, { id: "CMA_P05_t4", title: "Consumer Protection Act, 2019", status: "Not Started" }, { id: "CMA_P05_t5", title: "Companies Act, 2013", status: "Not Started" }, { id: "CMA_P05_t6", title: "Ethics & Governance", status: "Not Started" }] },
+          { id: "CMA_P05", stream: "CMA_INTER", code: "P05", name: "Business Laws & Ethics", color: "#059669", minutes: 0, exempted: true, chapters: [{ id: "CMA_P05_t1", title: "Contract Act, 1872", status: "Not Started" }, { id: "CMA_P05_t2", title: "Sale of Goods Act, 1930", status: "Not Started" }, { id: "CMA_P05_t3", title: "Negotiable Instruments Act, 1881", status: "Not Started" }, { id: "CMA_P05_t4", title: "Consumer Protection Act, 2019", status: "Not Started" }, { id: "CMA_P05_t5", title: "Companies Act, 2013", status: "Not Started" }, { id: "CMA_P05_t6", title: "Ethics & Governance", status: "Not Started" }] },
           { id: "CMA_P06", stream: "CMA_INTER", code: "P06", name: "Financial Accounting", color: "#0d9488", minutes: 0, exempted: false, chapters: [{ id: "CMA_P06_t1", title: "Fundamentals", status: "Not Started" }, { id: "CMA_P06_t2", title: "Final Accounts", status: "Not Started" }, { id: "CMA_P06_t3", title: "Bills, Consignment & Joint Venture", status: "Not Started" }, { id: "CMA_P06_t4", title: "Partnership Accounts", status: "Not Started" }, { id: "CMA_P06_t5", title: "Branch & Dept Accounts", status: "Not Started" }, { id: "CMA_P06_t6", title: "Hire Purchase", status: "Not Started" }, { id: "CMA_P06_t7", title: "Lease Accounting", status: "Not Started" }, { id: "CMA_P06_t8", title: "Insurance Claims", status: "Not Started" }, { id: "CMA_P06_t9", title: "Accounting Standards", status: "Not Started" }] },
           { id: "CMA_P07", stream: "CMA_INTER", code: "P07", name: "Direct & Indirect Taxation", color: "#10b981", minutes: 0, exempted: false, chapters: [{ id: "CMA_P07_t1", title: "Income Tax Basics", status: "Not Started" }, { id: "CMA_P07_t2", title: "Heads of Income", status: "Not Started" }, { id: "CMA_P07_t3", title: "Total Income", status: "Not Started" }, { id: "CMA_P07_t4", title: "Assessment Procedures", status: "Not Started" }, { id: "CMA_P07_t5", title: "GST Concepts & Levy", status: "Not Started" }, { id: "CMA_P07_t6", title: "Input Tax Credit (ITC)", status: "Not Started" }, { id: "CMA_P07_t7", title: "Customs Law", status: "Not Started" }] },
           { id: "CMA_P08", stream: "CMA_INTER", code: "P08", name: "Cost Accounting", color: "#047857", minutes: 0, exempted: false, chapters: [{ id: "CMA_P08_t1", title: "Cost Concepts", status: "Not Started" }, { id: "CMA_P08_t2", title: "Material, Labour, Overheads", status: "Not Started" }, { id: "CMA_P08_t3", title: "Cost Sheet", status: "Not Started" }, { id: "CMA_P08_t4", title: "Cost & Financial Reconciliation", status: "Not Started" }, { id: "CMA_P08_t5", title: "Integral Accounts", status: "Not Started" }, { id: "CMA_P08_t6", title: "Job & Batch Costing", status: "Not Started" }, { id: "CMA_P08_t7", title: "Contract Costing", status: "Not Started" }, { id: "CMA_P08_t8", title: "Process Costing", status: "Not Started" }] },
@@ -1446,6 +1455,21 @@
               appState.users = parsed.users.map((u, idx) => ({ ...u, pin: u.pin || ["1111", "2222", "3333", "4444"][idx] || "1234", todos: Array.isArray(u.todos) ? u.todos : [] }));
               appState.activeUserId = parsed.activeUserId || parsed.users[0].id;
               appState.roomPosts = Array.isArray(parsed.roomPosts) ? parsed.roomPosts : [];
+              // Migrate CMA_P05 exemption default for CMA_INTER users if not yet migrated
+              let migratedP05 = false;
+              appState.users.forEach(u => {
+                if (u.stream === "CMA_INTER" && Array.isArray(u.papers)) {
+                  const p05 = u.papers.find(p => p.id === "CMA_P05");
+                  if (p05 && p05.exempted !== true && Number(p05.minutes || 0) === 0) {
+                    const hasAnyStatus = (p05.chapters || []).some(c => c.status && c.status !== "Not Started");
+                    if (!hasAnyStatus) {
+                      p05.exempted = true;
+                      migratedP05 = true;
+                    }
+                  }
+                }
+              });
+              if (migratedP05) saveAppState();
               syncSyllabusFilterToStream();
               return;
             }
@@ -2522,6 +2546,173 @@
         }
       }
 
+      function parseCSVRows(text) {
+        const rows = [];
+        let row = [];
+        let cur = "";
+        let inQuotes = false;
+        const clean = String(text || "").replace(/^\uFEFF/, "");
+        for (let i = 0; i < clean.length; i++) {
+          const ch = clean[i];
+          const next = clean[i + 1];
+          if (inQuotes) {
+            if (ch === '"' && next === '"') { cur += '"'; i++; }
+            else if (ch === '"') { inQuotes = false; }
+            else { cur += ch; }
+          } else {
+            if (ch === '"') { inQuotes = true; }
+            else if (ch === ',') { row.push(cur); cur = ""; }
+            else if (ch === '\r' && next === '\n') { row.push(cur); rows.push(row); row = []; cur = ""; i++; }
+            else if (ch === '\n' || ch === '\r') { row.push(cur); rows.push(row); row = []; cur = ""; }
+            else { cur += ch; }
+          }
+        }
+        if (cur.length > 0 || row.length > 0) {
+          row.push(cur);
+          rows.push(row);
+        }
+        return rows.filter(r => r.some(cell => cell.trim() !== ""));
+      }
+
+      function resolveStreamKey(streamLabel) {
+        const clean = String(streamLabel || "").trim().toLowerCase();
+        if (!clean) return "CA_INTER";
+        for (const [key, meta] of Object.entries(STREAM_META)) {
+          if (key.toLowerCase() === clean || meta.label.toLowerCase() === clean || meta.short.toLowerCase() === clean) {
+            return key;
+          }
+        }
+        return "CA_INTER";
+      }
+
+      function importRoomFromCSV(csvText) {
+        const rows = parseCSVRows(csvText);
+        if (rows.length < 2) {
+          showToast("CSV file is empty or missing rows.", "error");
+          return;
+        }
+        const header = rows[0].map(h => h.trim().toLowerCase());
+        const idxType = header.indexOf("record type");
+        const idxUser = header.indexOf("user");
+        const idxStream = header.indexOf("stream");
+        const idxPaper = header.indexOf("paper / tag");
+        const idxTitle = header.indexOf("title / note");
+        const idxDate = header.indexOf("date");
+        const idxTime = header.indexOf("time");
+        const idxMins = header.indexOf("minutes");
+        const idxStatus = header.indexOf("status / priority");
+
+        if (idxType === -1 || idxUser === -1) {
+          showToast("Unrecognized CSV format. Use an exported Common Study Room .csv.", "error");
+          return;
+        }
+
+        const colors = ["bg-indigo-600", "bg-emerald-600", "bg-sky-600", "bg-purple-600", "bg-rose-600", "bg-amber-600", "bg-teal-600"];
+        let addedLogs = 0, addedTasks = 0, updatedChapters = 0, addedTodos = 0;
+
+        for (let i = 1; i < rows.length; i++) {
+          const r = rows[i];
+          const type = (r[idxType] || "").trim();
+          const userName = (r[idxUser] || "").trim();
+          if (!type || !userName) continue;
+
+          const streamKey = resolveStreamKey(r[idxStream]);
+          const paperCode = (r[idxPaper] || "").trim();
+          const title = (r[idxTitle] || "").trim();
+          const dateVal = (r[idxDate] || "").trim();
+          const timeVal = (r[idxTime] || "").trim();
+          const minsVal = Math.max(0, Math.round(Number(r[idxMins]) || 0));
+          const statusVal = (r[idxStatus] || "").trim();
+
+          let user = appState.users.find(u => u.name.toLowerCase() === userName.toLowerCase());
+          if (!user) {
+            const idx = appState.users.length;
+            user = createCleanUser(idx);
+            user.id = `user_csv_${Date.now()}_${idx + 1}`;
+            user.name = userName;
+            user.stream = streamKey;
+            user.avatarColor = colors[idx % colors.length];
+            appState.users.push(user);
+          }
+
+          if (type === "Study Log" && minsVal > 0) {
+            const paper = user.papers.find(p => p.stream === streamKey && p.code === paperCode)
+              || user.papers.find(p => p.code === paperCode)
+              || user.papers[0];
+            const logDate = dateVal || getTodayISO();
+            const isDup = (user.logs || []).some(l => l.date === logDate && l.paperCode === paperCode && Number(l.minutes) === minsVal && (l.note || "") === title);
+            if (!isDup) {
+              paper.minutes = Number(paper.minutes || 0) + minsVal;
+              user.logs.unshift({
+                id: `log_csv_${Date.now()}_${i}`,
+                date: logDate,
+                paperId: paper.id,
+                stream: paper.stream,
+                paperCode: paper.code,
+                paperName: paper.name,
+                minutes: minsVal,
+                note: title
+              });
+              addedLogs++;
+            }
+          } else if (type === "Chapter" && title) {
+            const paper = user.papers.find(p => p.stream === streamKey && p.code === paperCode)
+              || user.papers.find(p => p.code === paperCode);
+            if (paper) {
+              let ch = paper.chapters.find(c => c.title.toLowerCase() === title.toLowerCase());
+              const validStatus = STATUS_OPTIONS.includes(statusVal) ? statusVal : "Not Started";
+              if (ch) {
+                if (ch.status !== validStatus) {
+                  ch.status = validStatus;
+                  updatedChapters++;
+                }
+              } else {
+                paper.chapters.push({
+                  id: `ch_csv_${Date.now()}_${i}`,
+                  title,
+                  status: validStatus
+                });
+                updatedChapters++;
+              }
+            }
+          } else if (type === "Calendar Task" && title && dateVal) {
+            if (!user.tasksByDate) user.tasksByDate = {};
+            if (!user.tasksByDate[dateVal]) user.tasksByDate[dateVal] = [];
+            const isDup = user.tasksByDate[dateVal].some(t => t.title.toLowerCase() === title.toLowerCase() && (t.paperLabel || "General") === (paperCode || "General"));
+            if (!isDup) {
+              user.tasksByDate[dateVal].push({
+                id: `task_csv_${Date.now()}_${i}`,
+                paperLabel: paperCode || "General",
+                title,
+                done: statusVal.toLowerCase() === "done"
+              });
+              addedTasks++;
+            }
+          } else if (type === "To-Do / Reminder" && title) {
+            if (!Array.isArray(user.todos)) user.todos = [];
+            const isDup = user.todos.some(td => td.title.toLowerCase() === title.toLowerCase() && (td.remindDate || "") === dateVal);
+            if (!isDup) {
+              user.todos.unshift({
+                id: `todo_csv_${Date.now()}_${i}`,
+                title,
+                priority: ["High", "Medium", "Low"].includes(statusVal) ? statusVal : "Medium",
+                paperLabel: paperCode || "General",
+                remindDate: dateVal,
+                remindTime: timeVal,
+                done: statusVal.toLowerCase() === "done",
+                notified: false
+              });
+              addedTodos++;
+            }
+          }
+        }
+
+        saveAppState();
+        renderAll();
+        renderLoginScreen();
+        showToast(`Imported: ${addedLogs} logs, ${addedTasks} tasks, ${updatedChapters} chapters, ${addedTodos} to-dos.`);
+      }
+
       function renderTodoTab() {
         const user = getActiveUser();
         if (!Array.isArray(user.todos)) user.todos = [];
@@ -2691,7 +2882,24 @@
         document.getElementById("pinGateModal").classList.add("hidden");
       }
 
+      const ANIME_MOTIVATION = [
+        { title: "Attack on Titan", line: "One sector at a time — clear the next chapter and MTP/PYQ set; no zero days on active papers." },
+        { title: "Naruto", line: "Drill the basics until journal entries, adjustments, and variance formulas fire without hesitation." },
+        { title: "Shield Hero", line: "Protect the floor first — when travel or office fatigue hits, keep the streak alive with a short recall block." },
+        { title: "One Final Thing", line: "Quiet prep now, decisive execution on exam day — finish the single-method sum, log it, and close the tab." }
+      ];
+
+      function renderAnimeMotivation() {
+        const daySeed = Math.floor(Date.now() / (1000 * 60 * 60 * 24));
+        const item = ANIME_MOTIVATION[daySeed % ANIME_MOTIVATION.length];
+        const heroEl = document.getElementById("heroAnimeQuote");
+        if (heroEl) heroEl.textContent = `${item.title}: "${item.line}"`;
+        const roomEl = document.getElementById("roomAnimeBanner");
+        if (roomEl) roomEl.textContent = `Expedition Note (${item.title}): Paper 05 exempt — focus hours on P06–P12.`;
+      }
+
       function renderAll() {
+        renderAnimeMotivation();
         renderUserSwitcher();
         renderHeroAndKPIs();
         renderCommonRoomTab();
@@ -2817,6 +3025,22 @@
               `Enter the room PIN or active user PIN to export study data as .csv.`,
               () => {
                 exportRoomToCSV();
+              }
+            );
+            break;
+          }
+
+          case "settings-import-csv": {
+            document.getElementById("settingsModal").classList.add("hidden");
+            openPinGate(
+              "Verify PIN — Import CSV",
+              `Enter the room PIN or active user PIN to import study data from a .csv backup.`,
+              () => {
+                const fileInput = document.getElementById("csvImportInput");
+                if (fileInput) {
+                  fileInput.value = "";
+                  fileInput.click();
+                }
               }
             );
             break;
@@ -3145,6 +3369,20 @@
               input.focus();
             }
           }
+          return;
+        }
+
+        if (target.id === "csvImportInput") {
+          const file = target.files && target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function (e) {
+            importRoomFromCSV(e.target.result);
+          };
+          reader.onerror = function () {
+            showToast("Failed to read the selected CSV file.", "error");
+          };
+          reader.readAsText(file);
           return;
         }
 
