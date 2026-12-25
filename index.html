@@ -1485,17 +1485,18 @@
       }
 
       function saveAppState() {
+        const payload = {
+          activeUserId: appState.activeUserId,
+          users: appState.users,
+          roomPosts: appState.roomPosts
+        };
         try {
-          safeSetItem(
-            STORAGE_KEY,
-            JSON.stringify({
-              activeUserId: appState.activeUserId,
-              users: appState.users,
-              roomPosts: appState.roomPosts
-            })
-          );
+          safeSetItem(STORAGE_KEY, JSON.stringify(payload));
         } catch (err) {
           // Ignore serialization errors
+        }
+        if (window.__roomCloudSync) {
+          window.__roomCloudSync.pushSnapshot(payload);
         }
       }
 
@@ -3623,14 +3624,122 @@
         renderLoginScreen();
         setInterval(updateExamCountdownUI, 1000);
         setInterval(checkTodoReminders, 15000);
-      }
 
+        const startSync = () => {
+          if (!window.__roomCloudSync) return;
+          window.__roomCloudSync.initCloudSync({
+            getLocalPayload: () => ({
+              activeUserId: appState.activeUserId,
+              users: appState.users,
+              roomPosts: appState.roomPosts
+            }),
+            applyRemotePayload: (remote) => {
+              appState.users = remote.users;
+              if (remote.activeUserId) appState.activeUserId = remote.activeUserId;
+              appState.roomPosts = remote.roomPosts;
+              safeSetItem(STORAGE_KEY, JSON.stringify(remote));
+              renderAll();
+              renderLoginScreen();
+            }
+          });
+        };
+        if (window.__roomCloudSync) startSync();
+        window.addEventListener("room-cloud-sync-ready", startSync, { once: true });
+      }
       if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", initApp);
       } else {
         initApp();
       }
     })();
+  </script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      getDoc,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCcuzKAa48Zc2vX2HKX0fZTKDTtT7XuHtg",
+      authDomain: "my-personal-project-f2dfd.firebaseapp.com",
+      projectId: "my-personal-project-f2dfd",
+      storageBucket: "my-personal-project-f2dfd.firebasestorage.app",
+      messagingSenderId: "88296209743",
+      appId: "1:88296209743:web:86d7f995b619de74db593a",
+      measurementId: "G-5TL8EKN1ZX"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const roomDocRef = doc(db, "studyRooms", "ca-studyroom-main");
+
+    let writeTimer = null;
+    let isApplyingRemote = false;
+
+    function pushSnapshot(payload) {
+      if (isApplyingRemote) return;
+      clearTimeout(writeTimer);
+      writeTimer = setTimeout(async () => {
+        try {
+          await setDoc(
+            roomDocRef,
+            {
+              activeUserId: payload.activeUserId,
+              users: payload.users,
+              roomPosts: payload.roomPosts || [],
+              updatedAt: serverTimestamp()
+            },
+            { merge: true }
+          );
+        } catch (err) {
+          console.warn("Firestore write failed:", err);
+        }
+      }, 350);
+    }
+
+    async function initCloudSync(hooks) {
+      try {
+        const existing = await getDoc(roomDocRef);
+        const localPayload = hooks.getLocalPayload();
+        if (!existing.exists() && localPayload && Array.isArray(localPayload.users)) {
+          await setDoc(roomDocRef, {
+            activeUserId: localPayload.activeUserId,
+            users: localPayload.users,
+            roomPosts: localPayload.roomPosts || [],
+            updatedAt: serverTimestamp()
+          });
+        }
+
+        onSnapshot(roomDocRef, (snap) => {
+          if (!snap.exists()) return;
+          const data = snap.data();
+          if (!Array.isArray(data.users) || data.users.length === 0) return;
+
+          isApplyingRemote = true;
+          try {
+            hooks.applyRemotePayload({
+              activeUserId: data.activeUserId,
+              users: data.users,
+              roomPosts: Array.isArray(data.roomPosts) ? data.roomPosts : []
+            });
+          } finally {
+            setTimeout(() => {
+              isApplyingRemote = false;
+            }, 150);
+          }
+        });
+      } catch (err) {
+        console.warn("Firestore sync init failed:", err);
+      }
+    }
+
+    window.__roomCloudSync = { pushSnapshot, initCloudSync };
+    window.dispatchEvent(new Event("room-cloud-sync-ready"));
   </script>
 </body>
 </html>
